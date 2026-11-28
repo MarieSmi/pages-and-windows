@@ -27,26 +27,6 @@
     ],
     device: 'monitor',
     scenarios: [
-      { group: 'Компоненты', items: [
-        { id: 'catalog-add', title: 'Добавление виджета', hidden: true }, // пока скрыт
-        { id: 'sites', title: 'Реестр сайтов' }, // старт; отдельный прототип во фрейме, см. regShow
-        { id: 'catalog-setup', title: 'В конструкторе' },
-      ] },
-    ],
-    // Окна и внешние виджеты пока внизу панели
-    bottomScenarios: [
-      { group: 'Работа с окнами/страницами', items: [
-        { id: 'window-create', title: 'Создание окна с товаром' },
-        { id: 'window-setup', title: 'Настройки окна', disabled: true, hidden: true },
-        { id: 'window-switch', title: 'Переключение страница-окно', disabled: true, hidden: true },
-        // Состояния новой страницы: вариант — режим открытия
-        { id: 'new', title: 'Новая страница', variants: [
-          { id: 'page', title: 'На странице' },
-          { id: 'window', title: 'В окне' },
-          { id: 'both', title: 'Страница и окно' },
-        ] },
-        { id: 'window-link', title: 'Связь кнопки с окном' },
-      ] },
       { group: 'Внешние виджеты', items: [
         { id: 'ext-add', title: 'Добавление внешнего виджета' },
         // Состояния после добавления: вариант — где стоит виджет
@@ -62,19 +42,25 @@
         ] },
         { id: 'ext-link', title: 'Связь кнопки с окном' },
       ] },
+      { group: 'Работа с окнами/страницами', items: [
+        { id: 'window-create', title: 'Создание окна с товаром' },
+        // Состояния новой страницы: вариант — режим открытия
+        { id: 'new', title: 'Новая страница', variants: [
+          { id: 'page', title: 'На странице' },
+          { id: 'window', title: 'В окне' },
+          { id: 'both', title: 'Страница и окно' },
+        ] },
+        { id: 'window-link', title: 'Связь кнопки с окном' },
+      ] },
     ],
     links: [
-      { title: 'Сайты - Васильева Елена', href: 'https://axure.tensor.ru/sabycrm-inter/%D1%81%D0%B0%D0%B9%D1%82%D1%8B.html' },
+      { title: 'Компоненты', href: 'https://irinakratyuk.github.io/popups/' },
     ],
     team: [
-      { label: 'Design', name: 'Смирнова Мария', links: [
-        { title: 'Описание', href: 'https://project.sbis.ru/shared/disk/805483e0-8fbd-4b4a-8470-c879cfa44a94' },
-      ] },
-      { label: 'Develop', name: 'Сухоручкин Андрей', links: [
-        { title: 'Разработка макета', href: 'https://online.sbis.ru/opendoc.html?guid=01a2074d-afd2-7c2b-a0bb-3d52051c939a&client=3' },
-      ] },
+      { label: 'Design', name: 'Пахтусова Ирина' },
+      { label: 'Develop', name: 'Сухоручкин Андрей' },
     ],
-    value: { scenario: 'sites' }, // старт — «Реестр сайтов»; конструктор под ним собирается по data-scenario (catalog-setup), см. scenApply внизу
+    value: { scenario: 'ext-add' },
     onScale: (s) => { scale = s; },
     onChange: ({ scenario, variant }) => {
       if (!tplOpening) tplClose(); // любой другой сценарий снимает шаблон
@@ -87,34 +73,31 @@
     },
   });
 
-  // Панель сценариев: demo-frame даёт один уровень групп, разделы «Работа с окнами» и «Внешние виджеты» со сворачиванием,
-  // заголовок первой группы убираем.
+  // Заголовки групп demo-frame становятся кнопками раскрытия разделов.
   const scenGroups = [...frame.panel.querySelectorAll('.df-card--scen .df-group')];
 
-  // Раздел по умолчанию свёрнут
-  function scenSection(title, nodes) {
-    const head = el('button', 'pop-sec__head', `<span>${title}</span><span class="ico pop-sec__arrow">&#xE9C2;</span>`);
+  function scenSection(title, options) {
+    const arrow = (open) => open ? '&#xE9AA;' : '&#xE9C2;';
+    const head = el('button', 'pop-sec__head', `<span>${title}</span><span class="ico pop-sec__arrow" aria-hidden="true">${arrow(true)}</span>`);
     head.type = 'button';
+    head.setAttribute('aria-expanded', 'true');
     const body = el('div', 'pop-sec__body');
-    body.hidden = true;
-    body.append(...nodes);
+    body.append(options);
     head.addEventListener('click', () => {
       body.hidden = !body.hidden;
-      head.querySelector('.pop-sec__arrow').innerHTML = body.hidden ? '&#xE9C2;' : '&#xE9AA;';
+      head.setAttribute('aria-expanded', String(!body.hidden));
+      head.querySelector('.pop-sec__arrow').innerHTML = arrow(!body.hidden);
     });
     const section = el('div', 'pop-sec');
     section.append(head, body);
     return section;
   }
 
-  for (const g of scenGroups) g.classList.add('pop-sub');
-  // «Работа с окнами» и «Внешние виджеты» — сворачиваемые разделы на своих местах; заголовок группы становится заголовком раздела
-  for (const g of scenGroups.filter((g) => g.closest('.df-card--bottom'))) {
+  for (const g of scenGroups) {
     const options = g.nextElementSibling;
-    const section = scenSection(g.textContent.trim(), [options]);
+    const section = scenSection(g.textContent.trim(), options);
     g.replaceWith(section);
   }
-  scenGroups[0].remove(); // у первой группы («Компоненты») заголовка нет: сценарии идут сразу
 
   // «Реестр сайтов» — прототип mariesmi.github.io/sites во фрейме поверх конструктора: стили и переходы у него свои.
   // Грузится при первом открытии. После загрузки страницы сценарий начинается со стартового экрана реестра;
@@ -3472,11 +3455,7 @@
   for (const b of document.querySelectorAll('.rp-btn[data-rp="settings"]')) b.addEventListener('mousedown', pubClose);
 
   lsSetCollapsed(lsReadCollapsed());
-  scenApply(stage.dataset.scenario);
-  // старт — «Реестр сайтов» поверх собранного конструктора
-  // (сборка могла переключить панель на «В конструкторе» через scenSync — возвращаем)
-  if (frame.value.scenario !== 'sites') frame.select('sites');
-  if (stage.dataset.scenario !== 'sites') { stage.dataset.scenario = 'sites'; regShow(true); }
+  frame.select(frame.value.scenario, frame.value.variant);
   // каталог выше секции с кнопкой дорисовывается вместе с картинками
   window.addEventListener('load', () => {
     if (!['window-link', 'ext-add', 'ext-added', 'ext-link'].includes(stage.dataset.scenario)) return;
