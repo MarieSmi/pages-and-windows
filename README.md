@@ -4,7 +4,8 @@
 
 ## Ссылки
 
-- [Публичный репозиторий](https://github.com/MarieSmi/pages-and-windows)
+- [Демо на GitHub Pages](https://mariesmi.github.io/pages-and-windows/)
+
 
 - Макет: будет добавлен
 - Концептуальное описание: [docs/concept/index.md](docs/concept/index.md)
@@ -136,3 +137,7 @@ node scripts/serve.js 5180
 ```
 
 Откройте [локальное демо](http://127.0.0.1:5180/).
+
+## Публикация
+
+GitHub Pages публикует сайт из корня ветки main при каждом обновлении ветки.

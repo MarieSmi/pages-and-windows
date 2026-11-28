@@ -4,5 +4,4 @@ Thumbs.db
 desktop.ini
 .env*
 .claude/settings.local.json
-.vercel/
 docs/patches/
