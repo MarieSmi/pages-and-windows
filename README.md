@@ -5,8 +5,7 @@
 ## Ссылки
 
 - [Демо на GitHub Pages](https://mariesmi.github.io/pages-and-windows/)
-
-
+- [Публичный репозиторий](https://github.com/MarieSmi/pages-and-windows)
 - Макет: будет добавлен
 - Концептуальное описание: [docs/concept/index.md](docs/concept/index.md)
 
