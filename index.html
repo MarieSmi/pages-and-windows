@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>страницы и окна</title>
+  <link rel="icon" href="data:,">
+  <!-- токены и рамка демо (шапка и вспомогательная панель) — компонент demo-frame из ui-kit -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/tokens.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/demo-frame/demo-frame.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/button/button.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/widget/widget.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/toolbar/toolbar.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/input/input.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/checkbox/checkbox.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/chips/chips.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/property-editor/property-editor.css">
+  <!-- left-sidebar появился в ките позже 1.13.0; его CSS берёт только токены, которые есть и в 1.13.0 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/left-sidebar/left-sidebar.css">
+  <!-- шрифт сайта в макете -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap">
+  <link rel="stylesheet" href="src/css/page-editor.css">
+  <link rel="stylesheet" href="src/css/styles.css">
+  <link rel="stylesheet" href="src/css/component-list.css">
+  <link rel="stylesheet" href="src/css/site-personal-data.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.21.0/components/close-button/close-button.css">
+  <script src="src/js/site-personal-data.js" defer></script>
+  <link rel="stylesheet" href="src/css/domain.css">
+  <!-- arrow-button появился в ките позже 1.13.0 (стрелки «Стиль» и шевроны цветов в окне QR-кода) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/arrow-button/arrow-button.css">
+  <!-- «Назад» кита — во вложенном списке цветов окна QR-кода -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/back/back.css">
+  <link rel="stylesheet" href="src/css/qr.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.20.1/components/switch/switch.css">
+  <link rel="stylesheet" href="src/css/comp-catalog.css">
+  <!-- master-list — мастер групп расширенного магазина и экспандеры групп страниц -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.21.0/components/master-list/master-list.css">
+</head>
+<body>
+  <div class="viewport">
+    <div class="stage" id="stage" data-scenario="catalog-setup">
+
+      <!-- Шапка конструктора (Figma rHabzni5OI5D4fxBLQdj2m 5:28058): только ховер, без действий по клику -->
+      <header class="ch">
+        <div class="ch-title" data-site-name>Ресторан «Мили»</div>
+        <div class="ch-center">
+          <div class="ch-tumbler" id="chDevice" aria-label="Устройство">
+            <button class="ch-seg is-on" type="button" aria-label="Десктоп"><span class="ch-seg__ico">&#xE730;</span></button>
+            <button class="ch-seg" type="button" aria-label="Мобильная версия"><span class="ch-seg__ico">&#xE637;</span></button>
+            <button class="ch-seg" type="button" aria-label="Ещё"><span class="ch-seg__ico">&#xEAB4;</span></button>
+          </div>
+          <!-- Переключатель окно-страница (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2516:32636): только в режиме «Страница и окно» -->
+          <div class="ch-tumbler ch-view" id="chView" aria-label="Вид страницы" hidden>
+            <button class="ch-seg is-on" type="button" aria-label="Страница" data-view="page"><span class="ch-seg__ico">&#xE735;</span></button>
+            <button class="ch-seg" type="button" aria-label="Окно" data-view="window"><span class="ch-seg__ico">&#xEBE1;</span></button>
+          </div>
+        </div>
+        <div class="ch-right">
+          <div class="ch-cmds">
+            <button class="btn btn--ghost btn--style-label btn--icon ch-cmd" type="button" aria-label="Отменить" disabled><span class="btn__icon">&#xE6CF;</span></button>
+            <button class="btn btn--ghost btn--style-label btn--icon ch-cmd" type="button" aria-label="Повторить" disabled><span class="btn__icon">&#xE6CA;</span></button>
+            <button class="btn btn--ghost btn--style-label btn--icon ch-cmd" type="button" aria-label="Сбросить"><span class="btn__icon">&#xE629;</span></button>
+            <button class="btn btn--ghost btn--style-label btn--icon ch-cmd" type="button" aria-label="Предпросмотр"><span class="btn__icon">&#xEAB9;</span></button>
+            <button class="btn btn--ghost btn--style-label btn--icon ch-cmd" type="button" aria-label="Компоновка"><span class="btn__icon">&#xEBBA;</span></button>
+            <div class="ch-zoom">
+              <span class="ch-zoom__sep"></span>
+              <button class="btn btn--link btn--style-label btn--size-m btn--icon ch-zoom__btn" type="button" aria-label="Уменьшить"><span class="btn__icon">&#xE6EA;</span></button>
+              <button class="btn btn--link btn--style-label btn--size-m ch-zoom__val" type="button">100%</button>
+              <button class="btn btn--link btn--style-label btn--size-m btn--icon ch-zoom__btn" type="button" aria-label="Увеличить"><span class="btn__icon">&#xE6E9;</span></button>
+              <span class="ch-zoom__sep"></span>
+            </div>
+          </div>
+          <div class="ch-save">
+            <!-- «Использовать» — только в просмотре шаблона (.stage.is-tpl-view): переводит этот же экран в редактирование. Кнопка — .btn из ui-kit -->
+            <button class="btn btn--filled btn--style-primary btn--size-m ch-use" type="button" id="chUse"><span class="btn__caption">Использовать</span></button>
+            <!-- «Опубликовать» — в шаблоне после «Использовать» (.stage.is-tpl без .is-tpl-view) и у «Мили» «В конструкторе».Кнопка — .btn из ui-kit, иконка после текста -->
+            <button class="btn btn--same-outlined btn--style-primary btn--size-m ch-publish" type="button" id="chPublish" aria-haspopup="dialog" aria-controls="pub"><span class="btn__caption">Опубликовать</span><span class="btn__icon">&#xE631;</span></button>
+            <button class="btn btn--filled btn--style-success btn--icon ch-done" type="button" aria-label="Сохранить"><span class="btn__icon">&#xE75E;</span></button>
+            <button class="btn btn--filled btn--style-pale btn--icon" type="button" aria-label="Закрыть"><img src="assets/img/close-union.svg" width="12" height="12" alt=""></button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Левый сайдбар — left-sidebar из ui-kit (Figma rHabzni5OI5D4fxBLQdj2m 5:28393): вписан в страницу или свёрнут в линии, по наведению на линии — панель поверх контента -->
+      <aside class="lsb" id="ls" aria-label="Страницы">
+        <div class="lsb__lines" id="lsLines" aria-hidden="true"></div>
+        <div class="lsb__panel">
+          <header class="lsb__head">
+            <div class="lsb__title">
+              <h3 class="lsb__name">Страницы</h3>
+              <button class="btn btn--filled btn--style-pale btn--size-m rs-plus" type="button" id="lsAdd" aria-label="Добавить страницу"><span class="btn__icon">&#xEADD;</span><span class="pin" aria-hidden="true"><img src="assets/img/pin-cursor.svg" width="15" height="15" alt=""></span></button>
+            </div>
+            <div class="lsb__toggle">
+              <button class="btn btn--filled btn--style-pale btn--icon" type="button" id="lsToggle"><span class="btn__icon" id="lsToggleIco"></span></button>
+            </div>
+          </header>
+          <div class="lsb__list" id="lsList"></div>
+        </div>
+      </aside>
+
+      <!-- Контент -->
+      <main class="content" id="content">
+        <!-- Середина: сайт в конструкторе (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2547:63290). Ховер виджетов — .wg из ui-kit -->
+        <!-- Команды тулбара виджета «Секция» — один набор на все секции: вставляется в каждый [data-section-cmds] -->
+        <!-- Команды тулбара кнопки: один набор на секцию с кнопкой и плавающую кнопку -->
+        <template id="buttonCmds">
+          <button type="button" class="tb__btn" data-btn-cmd="back" aria-label="Назад"><span class="tb__icon" aria-hidden="true">&#xe9a9;</span></button>
+          <button type="button" class="tb__btn" aria-label="Стиль"><span class="tb__icon" aria-hidden="true">&#xebbb;</span></button>
+          <button type="button" class="tb__btn" aria-label="Цвет"><span class="tb__icon" aria-hidden="true"><span class="site-link__color"></span></span></button>
+          <button type="button" class="tb__btn" aria-label="Текст"><span class="tb__icon" aria-hidden="true">&#xeac9;</span></button>
+          <button type="button" class="tb__btn" aria-label="Размер"><span class="tb__icon" aria-hidden="true"><img src="assets/img/toolbar-size.svg" width="24" height="24" alt=""></span></button>
+          <button type="button" class="tb__btn" aria-label="Действие"><span class="tb__icon" aria-hidden="true">&#xeb7e;</span></button>
+          <button type="button" class="tb__btn" data-btn-cmd="settings" aria-label="Настройки"><span class="tb__icon" aria-hidden="true">&#xe61b;</span></button>
+          <button type="button" class="tb__btn tb__btn--delete" data-btn-cmd="delete" aria-label="Удалить"><span class="tb__icon" aria-hidden="true">&#xeb72;</span></button>
+          <button type="button" class="tb__btn" aria-label="Ещё"><span class="tb__icon" aria-hidden="true">&#xeab4;</span></button>
+        </template>
+        <!-- Форма обратной связи (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2654:44316) — одна на окно и секцию: вставляется в каждый [data-site-feedback] -->
+        <template id="siteFeedbackForm">
+          <div class="site-feedback__head">
+            <div class="input site-feedback__title"><div class="input__body"><div class="input__field"><input class="input__control" type="text" value="Обратная связь" aria-label="Заголовок"></div></div></div>
+            <button type="button" class="btn btn--ghost btn--style-label btn--size-m btn--icon site-feedback__close" aria-label="Закрыть"><span class="btn__icon">&#xE66C;</span></button>
+          </div>
+          <div class="input" data-fb-field="name"><div class="input__body"><div class="input__field"><input class="input__control" type="text" placeholder="Имя *" aria-label="Имя"></div></div></div>
+          <div class="input" data-fb-field="phone"><div class="input__body"><div class="input__field"><input class="input__control" type="tel" placeholder="Телефон *" aria-label="Телефон"></div></div></div>
+          <div class="input" data-fb-field="email"><div class="input__body"><div class="input__field"><input class="input__control" type="email" placeholder="E-mail" aria-label="E-mail"></div></div></div>
+          <div class="input" data-fb-field="company"><div class="input__body"><div class="input__field"><input class="input__control" type="text" placeholder="Компания" aria-label="Компания"></div></div></div>
+          <div class="input" data-fb-field="desc" hidden><div class="input__body"><div class="input__field"><input class="input__control" type="text" placeholder="Введите текст сообщения" aria-label="Описание"></div></div></div>
+          <div class="site-feedback__actions">
+            <button type="button" class="btn btn--ghost btn--style-label btn--icon site-feedback__attach" aria-label="Прикрепить файл"><span class="btn__icon">&#xE671;</span></button>
+            <button type="button" class="btn btn--filled btn--style-primary btn--icon site-feedback__send" aria-label="Отправить"><span class="btn__icon">&#xEB17;</span></button>
+          </div>
+          <label class="checkbox checkbox--outlined site-feedback__check"><input class="checkbox__input" type="checkbox"><span class="checkbox__box"></span><span class="checkbox__caption">Я соглашаюсь с <span class="site-feedback__link">политикой обработки персональных данных</span></span></label>
+          <label class="checkbox checkbox--outlined site-feedback__check"><input class="checkbox__input" type="checkbox"><span class="checkbox__box"></span><span class="checkbox__caption">Я присоединяюсь к <span class="site-feedback__link">регламенту Saby</span></span></label>
+        </template>
+        <template id="sectionCmds">
+          <button type="button" class="tb__btn" data-sec-cmd="fill" aria-label="Фон"><span class="tb__icon" aria-hidden="true">&#xe664;</span></button>
+          <button type="button" class="tb__btn" aria-label="Закрепить"><span class="tb__icon" aria-hidden="true">&#xe97c;</span></button>
+          <button type="button" class="tb__btn" data-sec-cmd="settings" aria-label="Настройки"><span class="tb__icon" aria-hidden="true">&#xe75d;</span></button>
+          <button type="button" class="tb__btn tb__btn--delete" data-sec-cmd="delete" aria-label="Удалить"><span class="tb__icon" aria-hidden="true">&#xeb72;</span></button>
+          <button type="button" class="tb__btn" aria-label="Ещё"><span class="tb__icon" aria-hidden="true">&#xeab4;</span></button>
+        </template>
+        <!-- Заглушка пустой секции — одна на все секции: вставляется в каждый .site-empty -->
+        <template id="siteEmptyContent">
+          <div class="wg__content wg__empty">
+            <div class="wg__actions">
+              <button type="button" class="wg__action site-action--text"><span class="wg__action-caption">Текст</span></button>
+              <button type="button" class="wg__action wg__action--cols"><span class="wg__action-caption">Колонки</span></button>
+              <button type="button" class="wg__action wg__action--widget"><span class="wg__action-caption">Виджет</span></button>
+              <button type="button" class="wg__action site-action--template"><span class="wg__action-caption">Шаблон</span></button>
+              <button type="button" class="wg__action site-action--file"><span class="wg__action-caption">Из файла</span></button>
+            </div>
+          </div>
+        </template>
+        <!-- Футер (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2899:48815) — один на все страницы: вставляется в каждый [data-site-footer]. В окне его нет -->
+        <template id="siteFooter">
+          <img class="site-footer__logo" src="assets/img/site/footer-logo.svg" width="50" height="48" alt="">
+          <div class="site-footer__nav"><span class="site-menu">Меню</span><span class="site-menu">Заказы</span><span class="site-menu">О нас</span><span class="site-menu">Профиль</span></div>
+          <div class="site-footer__info">
+            <span class="site-footer__item site-footer__item--fixed"><span class="site-footer__ico" aria-hidden="true">&#xea52;</span>Санкт-Петербург</span>
+            <span class="site-footer__item site-footer__item--fixed"><span class="site-footer__ico" aria-hidden="true">&#xe68d;</span>с 10:00 до 01:00</span>
+            <span class="site-footer__item"><span class="site-footer__ico" aria-hidden="true">&#xe636;</span>+7 (4852) 12-13-14</span>
+          </div>
+          <div class="site-footer__terms">Пользовательское соглашение</div>
+        </template>
+        <div class="site" id="site">
+          <header class="wg wg--style-success site-header">
+            <img class="site-logo" src="assets/img/site/logo.svg" width="61" height="46" alt="">
+            <div class="site-header__center"><span class="site-menu">Профиль</span><span class="site-menu">Меню</span></div>
+            <span class="site-phone">+7 (4852) 12-13-14</span>
+          </header>
+          <div class="wg site-banner">
+            <div class="wg__content">
+              <img class="site-banner__flip" src="assets/img/site/banner.png" alt="">
+              <img class="site-banner__img" src="assets/img/site/banner.png" alt="">
+              <span class="site-banner__veil"></span>
+            </div>
+          </div>
+          <section class="wg site-section" id="siteSection">
+            <div class="wg site-empty"></div>
+            <!-- Виджет каталога (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2547:84548): встаёт в зону контента секции вместо пустой ячейки по клику в магазине. Выделение и тулбар — .wg и .tb из ui-kit -->
+            <div class="wg site-catalog" id="siteCatalog" hidden>
+              <div class="wg__content">
+                <div class="site-catalog__top"><div class="site-catalog__find">Найти</div></div>
+                <div class="site-catalog__body">
+                  <div class="site-cats">
+                      <div class="site-cat"><img src="assets/img/site/catalog/cat-1.png" alt="" style="left:-8.73%;top:-.06%;width:132.08%;height:100%"><span class="site-cat__title">Основное меню</span></div>
+                      <div class="site-cat"><img src="assets/img/site/catalog/cat-2.png" alt="" style="left:-38.07%;top:.61%;width:144.47%;height:100%"><span class="site-cat__title">Авторская кухня</span></div>
+                      <div class="site-cat"><img src="assets/img/site/catalog/cat-3.png" alt="" style="left:-2.75%;top:0;width:151.8%;height:100%"><span class="site-cat__title">Кейтеринг</span></div>
+                  </div>
+                  <div class="site-h1 site-h1--main">Основное меню</div>
+                  <div class="site-cards">
+                      <div class="site-card">
+                        <div class="site-card__img"><img class="site-card__tall" src="assets/img/site/catalog/pepperoni-bg.png" alt=""><img class="site-card__cover" src="assets/img/site/catalog/pepperoni.png" alt=""></div>
+                        <div class="site-card__name">Пепперони</div>
+                        <div class="site-card__desc site-card__desc--lead">Пряные колбаски пепперони, моцарелла и томатный соус</div>
+                        <div class="site-card__foot"><span class="site-card__buy">650<span class="ico24">&#xEAE9;</span></span></div>
+                      </div>
+                      <div class="site-card">
+                        <div class="site-card__img"><img class="site-card__cover" src="assets/img/site/catalog/tuna.png" alt=""></div>
+                        <div class="site-card__name">Севиче из тунца</div>
+                        <div class="site-card__desc">Лосось, тунец и дорадо подаются с песто</div>
+                        <div class="site-card__foot"><span class="site-card__buy">1 350<span class="ico24">&#xEAE9;</span></span></div>
+                      </div>
+                      <div class="site-card">
+                        <div class="site-card__img"><img class="site-card__tall" src="assets/img/site/catalog/langoustine.png" alt=""></div>
+                        <div class="site-card__name">Севиче из лангустинов</div>
+                        <div class="site-card__desc">Лосось, тунец и дорадо подаются с песто</div>
+                        <div class="site-card__foot"><span class="site-card__buy">540<span class="ico24">&#xEAE9;</span></span></div>
+                      </div>
+                  </div>
+                  <div class="site-h1 site-h1--next">Авторская кухня</div>
+                  <div class="site-cards" id="chefDishes">
+                    <div class="site-card"><div class="site-card__img"><img class="site-card__cover" src="assets/img/site/catalog/tuna.png" alt="Тунец с песто"></div><div class="site-card__name">Тунец с песто</div><div class="site-card__desc">Нежный тунец, зелёный песто и свежие травы</div><div class="site-card__foot"><span class="site-card__buy">1 390<span class="ico24">&#xEAE9;</span></span></div></div>
+                    <div class="site-card"><div class="site-card__img"><img class="site-card__tall" src="assets/img/site/catalog/langoustine.png" alt="Лангустины от шефа"></div><div class="site-card__name">Лангустины от шефа</div><div class="site-card__desc">Лангустины с авторским соусом и микрозеленью</div><div class="site-card__foot"><span class="site-card__buy">890<span class="ico24">&#xEAE9;</span></span></div></div>
+                    <div class="site-card"><div class="site-card__img"><img class="site-card__cover" src="assets/img/site/catalog/pepperoni.png" alt="Пицца Мили"></div><div class="site-card__name">Пицца «Мили»</div><div class="site-card__desc">Пепперони, моцарелла и фирменный томатный соус</div><div class="site-card__foot"><span class="site-card__buy">790<span class="ico24">&#xEAE9;</span></span></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="wg__toolbar">
+                <div class="tb tb--style-info" role="toolbar" aria-label="Виджет">
+                  <!-- набор команд — из макета (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2547:84576), кнопки — .tb__btn из ui-kit -->
+                  <button type="button" class="tb__btn" id="siteCatalogBack" aria-label="Назад"><span class="tb__icon" aria-hidden="true">&#xe9a9;</span></button>
+                  <button type="button" class="tb__btn"><span class="tb__caption">Стиль</span><span class="tb__arrow" aria-hidden="true"></span></button>
+                  <button type="button" class="tb__btn" aria-label="Расположение"><span class="tb__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="5" height="1" rx=".5"/><rect x="2" y="8" width="8" height="1" rx=".5"/><rect x="2" y="11" width="6" height="1" rx=".5"/><rect x="2" y="14" width="7" height="1" rx=".5"/><rect x="12.5" y="4.5" width="9" height="15" rx="1.5" fill="none" stroke="currentColor"/></svg></span></button>
+                  <button type="button" class="tb__btn"><span class="tb__caption">Раздел</span></button>
+                  <button type="button" class="tb__btn"><span class="tb__caption">Товар</span></button>
+                  <button type="button" class="tb__btn" id="siteCatalogSettings" aria-label="Настройки каталога"><span class="tb__icon" aria-hidden="true">&#xe61b;</span></button>
+                  <button type="button" class="tb__btn tb__btn--delete" id="siteCatalogDelete" aria-label="Удалить"><span class="tb__icon" aria-hidden="true">&#xeb72;</span></button>
+                  <button type="button" class="tb__btn" aria-label="Ещё"><span class="tb__icon" aria-hidden="true">&#xeab4;</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="wg__toolbar"><div class="tb tb--style-info" role="toolbar" aria-label="Секция" data-section-cmds></div></div>
+          </section>
+          <!-- Секция с кнопкой (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2863:49443): видна в сценарии «Связь кнопки с окном». Виджет и тулбар — .wg и .tb, кнопка — .btn из ui-kit, команды тулбара пока только с ховером -->
+          <section class="wg site-link" id="siteLink" aria-label="Секция с кнопкой">
+            <div class="wg site-link__widget" id="siteLinkWidget">
+              <div class="wg__content"><button type="button" class="btn btn--filled btn--style-primary btn--size-5xl site-link__button"><span class="btn__caption">Товар</span></button></div>
+              <div class="wg__toolbar">
+                <div class="tb tb--style-info" role="toolbar" aria-label="Кнопка" data-button-cmds></div>
+              </div>
+            </div>
+            <button type="button" class="site-plus site-plus--up"><span class="site-plus__ico" aria-hidden="true">&#xe95d;</span>секция</button>
+            <button type="button" class="site-plus site-plus--down"><span class="site-plus__ico" aria-hidden="true">&#xe95d;</span>секция</button>
+            <div class="wg__toolbar"><div class="tb tb--style-info" role="toolbar" aria-label="Секция" data-section-cmds></div></div>
+          </section>
+          <!-- Секция с формой обратной связи: сценарий «Виджет добавлен → В секции». Секция собрана из общих шаблонов, форма — та же, что в окне -->
+          <section class="wg site-ext" id="siteExt" aria-label="Секция с формой">
+            <div class="wg site-ext__widget" id="siteExtWidget">
+              <div class="wg__content"><div class="site-feedback" data-site-feedback></div></div>
+              <div class="wg__toolbar">
+                  <div class="tb tb--style-info" role="toolbar" aria-label="Обратная связь">
+                    <button type="button" class="tb__btn" id="siteExtBack" aria-label="Назад"><span class="tb__icon" aria-hidden="true">&#xe9a9;</span></button>
+                    <button type="button" class="tb__btn" id="siteExtSettings" aria-label="Настройки"><span class="tb__icon" aria-hidden="true">&#xe61b;</span></button>
+                    <button type="button" class="tb__btn tb__btn--delete" id="siteExtDelete" aria-label="Удалить"><span class="tb__icon" aria-hidden="true">&#xeb72;</span></button>
+                    <button type="button" class="tb__btn" aria-label="Ещё"><span class="tb__icon" aria-hidden="true">&#xeab4;</span></button>
+                  </div>
+                </div>
+            </div>
+            <button type="button" class="site-plus site-plus--up"><span class="site-plus__ico" aria-hidden="true">&#xe95d;</span>секция</button>
+            <button type="button" class="site-plus site-plus--down"><span class="site-plus__ico" aria-hidden="true">&#xe95d;</span>секция</button>
+            <div class="wg__toolbar"><div class="tb tb--style-info" role="toolbar" aria-label="Секция" data-section-cmds></div></div>
+          </section>
+          <section class="wg site-about" id="siteAbout" aria-label="О ресторане Мили">
+            <div class="site-about__image"><img src="assets/img/site/about.png" alt="Глобус в интерьере ресторана Мили"><span></span></div>
+            <div class="site-about__content"><div><h2>Что такое «Мили»?</h2><p>Это множество дорог, расходящихся по странам мира. Это уникальные традиции мест, хранящих историю веков.</p></div><button type="button" class="site-about__button">Подробнее о нас</button></div>
+          </section>
+          <!-- Страница «О нас» (is-about): свой контент — история, цифры, принципы, шеф, адрес. На других страницах скрыта -->
+          <section class="wg site-story" aria-label="О ресторане Мили">
+            <div class="site-story__hero">
+              <span class="site-story__kicker">О ресторане</span>
+              <h2>«Мили» — кухня, которая путешествует</h2>
+              <p>Мы собираем рецепты в поездках и готовим их из продуктов местных фермеров. Каждый сезон меню меняется вслед за новым маршрутом.</p>
+            </div>
+            <div class="site-story__stats">
+              <div><b>2014</b><span>открыли первый зал</span></div>
+              <div><b>3</b><span>ресторана в городе</span></div>
+              <div><b>27</b><span>кухонь мира в меню</span></div>
+              <div><b>120</b><span>гостей за вечер</span></div>
+            </div>
+            <div class="site-story__history">
+              <div class="site-story__photo"><img src="assets/img/site/about.png" alt="Зал ресторана Мили"></div>
+              <div class="site-story__text">
+                <h3>Наша история</h3>
+                <p>Всё началось с небольшого зала на двенадцать столов и карты, на которой мы отмечали города, откуда привезли рецепт. Сегодня отметок больше сотни, а глобус из первого зала по-прежнему встречает гостей у входа.</p>
+                <p>Мы не гонимся за модой: готовим то, что пробовали сами, и рассказываем, откуда пришло каждое блюдо.</p>
+              </div>
+            </div>
+            <div class="site-story__values">
+              <div class="site-story__value"><img src="assets/img/site/demo/dish-2.jpg" alt=""><h4>Сезонные продукты</h4><p>Овощи, сыры и мясо — от фермеров области, рыба — с утреннего привоза.</p></div>
+              <div class="site-story__value"><img src="assets/img/site/demo/dish-4.jpg" alt=""><h4>Рецепты из поездок</h4><p>Раз в сезон команда кухни едет за новыми вкусами и возвращается с новым меню.</p></div>
+              <div class="site-story__value"><img src="assets/img/site/demo/dish-6.jpg" alt=""><h4>Свой кондитерский цех</h4><p>Хлеб, десерты и мороженое делаем сами каждое утро.</p></div>
+            </div>
+            <blockquote class="site-story__quote">
+              <p>«Хорошее блюдо — это короткий рассказ о месте, где оно родилось. Наша задача — пересказать его честно».</p>
+              <cite>Андрей Волков, шеф-повар</cite>
+            </blockquote>
+            <div class="site-story__visit">
+              <div><h3>Приходите в гости</h3><p>Невский проспект, 48 · ежедневно с 10:00 до 01:00</p></div>
+              <button type="button" class="site-about__button">Забронировать стол</button>
+            </div>
+          </section>
+          <footer class="wg wg--style-success site-footer" data-site-footer></footer>
+        </div>
+        <!-- Новая страница: на странице — Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2406:28596, в окне — 2167:87296. Секция и пустой виджет — .wg из ui-kit, кнопка «+ секция» — Figma rHabzni5OI5D4fxBLQdj2m 4590:7239 -->
+        <div class="site-blank" id="siteBlank" hidden>
+          <header class="wg wg--style-success site-header">
+            <img class="site-logo" src="assets/img/site/logo.svg" width="61" height="46" alt="">
+            <div class="site-header__center"><span class="site-menu">Профиль</span><span class="site-menu">Меню</span></div>
+            <span class="site-phone">+7 (4852) 12-13-14</span>
+          </header>
+          <div class="site-blank__body" id="siteBlankBody">
+            <section class="wg site-blank__section" id="siteBlankSection">
+              <div class="wg site-empty site-blank__cell" id="siteBlankCell">
+              </div>
+              <!-- Виджет в секции: карточка товара (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2695:72015) или форма обратной связи (2654:44316) вместо пустой ячейки: карточка — рендер макета, форма — поля и чекбоксы из ui-kit, ширина по зоне контента, крестик только в окне. Выделение и тулбар — .wg и .tb из ui-kit, команды — 2695:71293 -->
+              <div class="wg site-product" id="siteProduct" hidden>
+                <div class="wg__content">
+                  <img class="site-product__img" src="assets/img/site/product-card.png?v=2" width="756" height="768" alt="Карточка товара" draggable="false">
+                  <div class="site-feedback" data-site-feedback></div>
+                  <!-- Виджет страницы компонента (вход, профиль, заказы): страница приходит со своим виджетом. Макета пока нет — название и демоданные (COMP_DEMO в src/js/app.js) -->
+                  <div class="site-compw" inert><div class="site-compw__name"></div><div class="site-compw__body"></div></div>
+                </div>
+                <div class="wg__toolbar">
+                  <div class="tb tb--style-info" role="toolbar" aria-label="Карточка товара">
+                    <button type="button" class="tb__btn" id="siteProductBack" aria-label="Назад"><span class="tb__icon" aria-hidden="true">&#xe9a9;</span></button>
+                    <button type="button" class="tb__btn" id="siteProductSettings" aria-label="Настройки"><span class="tb__icon" aria-hidden="true">&#xe61b;</span></button>
+                    <button type="button" class="tb__btn tb__btn--delete" id="siteProductDelete" aria-label="Удалить"><span class="tb__icon" aria-hidden="true">&#xeb72;</span></button>
+                    <button type="button" class="tb__btn" aria-label="Ещё"><span class="tb__icon" aria-hidden="true">&#xeab4;</span></button>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="site-plus site-plus--up"><span class="site-plus__ico" aria-hidden="true">&#xe95d;</span>секция</button>
+              <button type="button" class="site-plus site-plus--down"><span class="site-plus__ico" aria-hidden="true">&#xe95d;</span>секция</button>
+              <div class="wg__toolbar">
+                <div class="tb tb--style-info" role="toolbar" aria-label="Секция" data-section-cmds>
+                  <button type="button" class="tb__btn site-blank__back" aria-label="Назад"><span class="tb__icon" aria-hidden="true">&#xe9a9;</span></button>
+                </div>
+              </div>
+            </section>
+            <button class="mw-menu__close site-blank__close" type="button" aria-label="Закрыть"><img src="assets/img/close-union.svg" width="12" height="12" alt=""></button>
+            <div class="wg__toolbar">
+              <div class="tb tb--style-info" role="toolbar" aria-label="Окно">
+                <button type="button" class="tb__btn" id="wsFill" aria-label="Фон"><span class="tb__icon" aria-hidden="true">&#xe664;</span></button>
+                <button type="button" class="tb__btn" id="wsOpen" aria-label="Настройки"><span class="tb__icon" aria-hidden="true">&#xe75d;</span></button>
+              </div>
+            </div>
+          </div>
+          <footer class="wg wg--style-success site-footer" data-site-footer></footer>
+        </div>
+        <!-- Плавающая кнопка (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2648:62449): ставится первой плашкой окна внешних виджетов, глобальный виджет, как шапка и подвал: стоит поверх всех страниц и не прокручивается с ними -->
+        <div class="wg wg--style-success site-float" id="siteFloat" hidden>
+          <div class="wg__content"><button type="button" class="btn btn--filled btn--style-primary btn--size-5xl btn--icon site-float__button" aria-label="Обратная связь"><span class="btn__icon">&#xEB45;</span></button><div class="site-float__window"><div class="site-float__bar"><span class="site-float__title"></span></div><div class="site-float__form"><div class="site-feedback" data-site-feedback></div></div></div></div>
+          <div class="wg__toolbar"><div class="tb tb--style-success" role="toolbar" aria-label="Кнопка" data-button-cmds></div><div class="tb tb--style-success site-float__tb" role="toolbar" aria-label="Окно"><button type="button" class="tb__btn" id="siteFloatBack" aria-label="Назад"><span class="tb__icon" aria-hidden="true">&#xe9a9;</span></button><button type="button" class="tb__btn" id="siteFloatFold" aria-expanded="false"><span class="tb__icon" aria-hidden="true"></span><span class="tb__caption"></span></button><button type="button" class="tb__btn" id="siteFloatSettings" aria-label="Настройки"><span class="tb__icon" aria-hidden="true">&#xe61b;</span></button><button type="button" class="tb__btn tb__btn--delete" id="siteFloatDelete" aria-label="Удалить"><span class="tb__icon" aria-hidden="true">&#xeb72;</span></button><button type="button" class="tb__btn" aria-label="Ещё"><span class="tb__icon" aria-hidden="true">&#xeab4;</span></button></div></div>
+        </div>
+      </main>
+
+      <!-- Вписанная панель правого сайдбара (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 148:15451): «Магазин» или «Данные», слева от тулбара -->
+      <section class="rs-panel" id="rs-shop" aria-label="Магазин">
+        <div class="rs-head">
+          <div class="rs-head__title">Виджеты<button class="btn btn--ghost btn--style-label btn--size-m btn--icon" type="button" id="rsShopExpand" aria-label="Группы" title="Группы" aria-expanded="false"><span class="btn__icon"></span></button></div>
+          <div class="rs-find rs-find--shop">Найти</div>
+        </div>
+        <!-- Расширенный магазин (ui-kit shop, «Открытие расширенного=on»): кнопка у «Виджеты» раздвигает панель влево, слева мастер групп — master-list кита.
+             Клик по группе прокручивает список к её разделу -->
+        <div class="rs-body">
+        <nav class="rs-master" aria-label="Группы">
+          <ul class="ml ml--nav" id="rsGroups">
+            <li class="ml__item is-selected" aria-current="true" data-shop-group="all"><span class="ml__caption">Все</span><span class="ml__counter"><span class="ml__count ml__count--secondary"></span></span></li>
+            <li class="ml__item" data-shop-group="containers"><span class="ml__caption">Контейнеры</span><span class="ml__counter"><span class="ml__count ml__count--secondary"></span></span></li>
+            <li class="ml__item" data-shop-group="basic"><span class="ml__caption">Базовые</span><span class="ml__counter"><span class="ml__count ml__count--secondary"></span></span></li>
+            <li class="ml__item rs-group--ext" data-shop-group="ext"><span class="ml__caption">Расширенные</span><span class="ml__counter"><span class="ml__count ml__count--secondary"></span></span></li>
+            <li class="ml__item rs-group--outer" data-shop-group="outer"><span class="ml__caption">Внешние</span><span class="ml__counter"><span class="ml__count ml__count--secondary"></span></span></li>
+          </ul>
+        </nav>
+        <div class="rs-shop">
+          <div class="rs-small" id="rsSmall"></div>
+          <div class="rs-medium" id="rsMedium"></div>
+          <div class="rs-ext">
+            <div class="rs-ext__title">Расширенные</div>
+            <div class="rs-widgets" id="rsWidgets"></div>
+          </div>
+          <div class="rs-ext rs-ext--outer">
+            <div class="rs-ext__title">Внешние</div>
+            <div class="rs-widgets" id="rsOuter"></div>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <section class="rs-panel" id="rs-data" aria-label="Данные" hidden>
+        <div class="rs-head rs-head--data">
+          <div class="rs-head__title rs-head__title--data">Данные<button class="btn btn--filled btn--style-pale btn--size-m rs-plus" type="button" aria-label="Добавить"><span class="btn__icon">&#xEADD;</span></button></div>
+          <div class="rs-find rs-find--data">Найти<span class="rs-find__filter">Все</span></div>
+        </div>
+        <div class="rs-fields">
+          <div class="rs-field"><span class="ico rs-field__arrow">&#xEB89;</span><span class="rs-field__name">Владелец</span><span class="rs-field__val rs-field__val--link">Арсенал, ООО</span></div>
+          <div class="rs-field"><span class="ico rs-field__arrow">&#xEB89;</span><span class="rs-field__name">Пользователь</span><span class="rs-field__val">Пользователь</span></div>
+          <div id="salesData" hidden>
+            <details class="rs-variable"><summary class="rs-field"><span class="ico rs-field__arrow">&#xEB89;</span><span class="rs-field__name">Текущая точка</span><span class="rs-field__val">Точка продаж</span></summary><div class="rs-variable__children" id="salesDataCurrent"></div></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Окно «Параметры сайта» (Figma 2547:76412): поверх контента, вписанная панель скрыта, её место остаётся за ней -->
+      <section class="rs-params" id="rsParams" aria-label="Параметры" hidden>
+        <div class="rs-params__head">
+          <span class="rs-params__title">Параметры</span>
+          <button class="btn btn--ghost btn--style-label btn--icon" type="button" id="rsParamsClose" aria-label="Закрыть"><img src="assets/img/close-tool.svg" width="28" height="28" alt=""></button>
+        </div>
+        <iframe class="rs-params__frame" id="rsParamsFrame" title="Настройки сайта" data-src="registry/index.html?embed=params#/screen-3"></iframe>
+        <div class="rs-params__body" hidden>
+          <!-- Блок «Сайт»: Figma 2854:63032. Сначала свойства, за ними SEO-чипсы. Редакторы — в одной колонке, в 8px от самой длинной метки -->
+          <section class="rs-site" aria-label="Сайт">
+            <div class="rs-site__title"><img class="sales-settings__icon" src="assets/img/comp/site.svg" width="24" height="24" alt=""><button class="sales-settings__toggle params-group-toggle" type="button" aria-expanded="true">Сайт<span class="ico sales-settings__toggle-arrow" aria-hidden="true">&#xE9AA;</span></button></div>
+            <div class="rs-site__props">
+              <span class="rs-site__label">Адрес сайта</span>
+              <!-- Редактор домена (Figma DRIJUUCPNarHomYAJ5eMqn, 14:1683) — та же разметка, что на вкладке «Данные» реестра; стили src/css/domain.css, поведение src/js/domain.js -->
+              <div class="dom dom--saby" data-domain>
+                <div class="dom__form">
+                  <label class="dom__input"><input class="dom__text" type="text" placeholder="mycompany" aria-label="Адрес сайта" spellcheck="false" autocomplete="off"><span class="dom__zone">.saby.ru</span></label>
+                  <div class="dom__btns">
+                    <button class="dom__btn dom__btn--primary" type="button" data-dom-act="connect">Подключить</button>
+                    <button class="dom__btn dom__btn--pale" type="button" data-dom-act="type">Свой домен</button>
+                  </div>
+                </div>
+                <div class="dom__status">Подключите домен на saby.ru или настройте свой по <span class="dom__link">инструкции</span></div>
+              </div>
+              <span class="rs-site__label">Владелец</span><span class="rs-site__owner"><span class="rs-site__val">Тензор, ООО</span><span class="ico rs-site__clear" aria-hidden="true">&#xE66C;</span></span>
+              <span class="rs-site__label">Иконка сайта (favicon)</span><button class="rs-site__favicon" type="button" aria-label="Иконка сайта (favicon)"><img src="assets/img/favicon.png" width="26" height="26" alt=""></button>
+            </div>
+            <section class="site-personal-data" aria-labelledby="sitePersonalDataTitle">
+              <h3 class="sales-settings__sub" id="sitePersonalDataTitle">Персональные данные</h3>
+              <div class="rs-site__props">
+                <span class="rs-site__label">Согласие</span>
+                <div class="site-personal-data__editor" data-personal-document="consent">
+                  <button class="btn btn--link btn--style-link btn--size-m" type="button"><span class="btn__caption">Согласие на обработку ПДн</span></button>
+                  <button class="btn btn--link btn--style-unaccented btn--size-m btn--icon" type="button" data-clear-personal-document aria-label="Убрать согласие"><span class="btn__icon" aria-hidden="true">&#xE66C;</span></button>
+                </div>
+                <span class="rs-site__label">Политика</span>
+                <div class="site-personal-data__editor" data-personal-document="policy">
+                  <button class="btn btn--link btn--style-link btn--size-m" type="button"><span class="btn__caption">Политика конфиденциальности приложения Saby Admin (ru)</span></button>
+                  <button class="btn btn--link btn--style-unaccented btn--size-m btn--icon" type="button" data-clear-personal-document aria-label="Убрать политику"><span class="btn__icon" aria-hidden="true">&#xE66C;</span></button>
+                </div>
+              </div>
+            </section>
+            <div class="rs-site__chips">
+            <button class="chips chips--size-m" type="button"><span class="chips__caption">HTML - код</span></button>
+            <button class="chips chips--size-m" type="button"><span class="chips__caption">Яндекс.Вебмастер</span></button>
+            <button class="chips chips--size-m" type="button"><span class="chips__caption">Яндекс.Метрика</span></button>
+            <button class="chips chips--size-m" type="button"><span class="chips__caption">VK Пиксель</span></button>
+            <button class="chips chips--size-m" type="button"><span class="chips__caption">Google Search Console</span></button>
+            <button class="chips chips--size-m" type="button"><span class="chips__caption">Google Tag Manager</span></button>
+            </div>
+          </section>
+          <section class="sales-settings" id="salesSettings" aria-label="Точки продаж сайта" hidden>
+            <div class="sales-settings__head"><div><img class="sales-settings__icon" src="assets/img/comp/restaurant.svg" width="24" height="24" alt=""><button class="sales-settings__toggle params-group-toggle" type="button" aria-expanded="true"><span class="sales-settings__comp" id="salesSettingsTitle">Электронное меню</span><span class="ico sales-settings__toggle-arrow" aria-hidden="true">&#xE9AA;</span></button><button class="sales-settings__remove" type="button" id="salesSettingsRemove" data-comp-toggle="restaurant" aria-label="Отключить компонент «Ресторан»"><span class="ico">&#xE66C;</span></button></div><span></span></div>
+            <!-- Страница каталога и страница товара — как в «Параметрах сайта» dynamic-pages: ссылка «Выберите страницу», выбор — меню #pagePickMenu. Та же разметка — на вкладке «Данные» реестра -->
+            <div class="rs-site__props comp-props">
+              <span class="rs-site__label" hidden>Страница каталога</span><button class="sales-empty__link comp-props__pick" hidden data-page-pick="catalog" type="button" aria-haspopup="menu" aria-controls="pagePickMenu" aria-expanded="false">Выберите</button>
+              <span class="rs-site__label" hidden>Страница товара</span><button class="sales-empty__link comp-props__pick" hidden data-page-pick="product" type="button" aria-haspopup="menu" aria-controls="pagePickMenu" aria-expanded="false">Выберите</button>
+              <!-- QR-код: миниатюра (ховер — карандаш, клик — окно «Табличка с QR-кодом»), «Привязать» и «Распечатать» без точек продаж — предупреждение (src/js/qr.js). Стили src/css/qr.css, поведение src/js/qr.js; та же разметка — в «Параметрах» реестра -->
+              <span class="rs-site__label">QR-код</span>
+              <span class="comp-qr" id="compQr" data-qr-comp="restaurant"><button class="comp-qr__thumb" type="button" data-qr-open title="Настроить табличку с QR-кодом" aria-label="Настроить табличку с QR-кодом"><span class="comp-qr__icon" aria-hidden="true">&#xe915;</span></button></span>
+            </div>
+            <!-- Настройки каталога — свойство «Выбор товара из <прайс>» и «Доступно клиенту» с группой чекбоксов (дописываются в .comp-props после QR-кода), только у «Электронного меню» и «Услуг» (src/js/comp-catalog.js, src/css/comp-catalog.css). Так же — в «Данных» реестра -->
+            <div class="comp-cat" id="compCatalog" data-cat-comp="restaurant"></div>
+            <!-- Две подгруппы: «Страницы» (каталог и товар) и «Точки продаж» с «+». Так же — в «Параметрах» реестра -->
+            <div class="sales-settings__sub sales-settings__sub--points"><div><span id="salesSettingsPoints">Точки продаж</span><button class="btn btn--filled btn--style-pale btn--size-m rs-plus" type="button" data-sales-add aria-label="Добавить точку продаж" title="Добавить точку продаж"><span class="btn__icon">&#xEADD;</span></button></div><span class="sales-settings__price">Прайс</span></div>
+            <div class="sales-rows" id="salesSettingsRows"></div>
+          </section>
+          <!-- Подключённые компоненты в порядке чипсов -->
+          <div class="comp-groups" id="compGroups"></div>
+          <!-- Неподключённые компоненты чипсами ui-kit с иконкой: клик подключает компонент. Чипсы строит compChipsRender -->
+          <section class="component-list rs-comps" id="compChipsBlock" aria-label="Добавить">
+            <div class="rs-comps__title">Добавить</div>
+            <div class="rs-comps__chips" id="compChips"></div>
+          </section>
+        </div>
+        <!-- Выбор страницы каталога и страницы товара: одно радиоменю на оба свойства, как «Доступ» у новой страницы (dynamic-pages #productPageMenu).
+             Пункты — страницы сайта, строит pagePick* в app.js. Если страница одна, меню не открывается: она ставится сразу -->
+        <div class="mw-menu ls-mode page-pick-menu" id="pagePickMenu" role="menu" aria-label="Выбор страницы" hidden>
+          <div class="mw-menu__list"></div>
+          <button class="mw-menu__close" type="button" id="pagePickClose" aria-label="Закрыть меню страниц"><img src="assets/img/close-menu.svg" width="12" height="12" alt=""></button>
+        </div>
+      </section>
+
+      <!-- Окно публикации использует тот же мастер параметров, что и боковая панель. -->
+      <section class="pub" id="pub" role="dialog" aria-label="Параметры" hidden>
+        <header class="pub__head">
+          <span class="pub__title">Параметры</span>
+          <button class="btn btn--same-outlined btn--style-primary btn--size-m pub__publish" type="button"><span class="btn__caption">Опубликовать</span><span class="btn__icon">&#xE631;</span></button>
+          <button class="pub__close" type="button" id="pubClose" aria-label="Закрыть"><img src="assets/img/close-tool.svg" width="24" height="24" alt=""></button>
+        </header>
+        <div class="pub__body" id="pubBody">
+          <!-- Предупреждение «привяжите домен» пока скрыто по просьбе -->
+          <div class="pub__card" hidden>
+            <div class="pub__warn"><span class="ico pub__warn-ico" aria-hidden="true">&#xE675;</span><span>Чтобы опубликовать сайт - привяжите домен. Сайт доступен для <span class="pub__link">предпросмотра</span>.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Точки продаж: Figma 2560:97159, 2596:110271. Выбор — отдельная стек-панель 2596:108382. -->
+      <!-- Окно точек продаж «Электронного меню» — прежний вид из макета: заголовок «Точки продаж», «+» в шапке, в облачке только строки точек -->
+      <!-- Шапка и облачко — .pe из ui-kit, как у окна новой страницы (#lsNew); название не меняется — .pe__name--static. PropertyEditor не монтируем: кнопки шапки ведёт src/js/app.js -->
+      <section class="pe sales-popup" id="salesPopup" role="dialog" aria-label="Точки продаж" hidden>
+        <header class="pe__head">
+          <span class="pe__name pe__name--static">Точки продаж</span>
+          <button class="btn btn--filled btn--style-pale btn--size-m rs-plus sales-popup__add" type="button" data-sales-add aria-label="Добавить точку продаж" title="Добавить точку продаж"><span class="btn__icon">&#xEADD;</span><span class="pin" aria-hidden="true"><img src="assets/img/pin-cursor.svg" width="15" height="15" alt=""></span></button>
+          <div class="pe__cmds">
+            <button type="button" class="pe__reset" id="salesReset" aria-label="Сбросить точки продаж" disabled>&#xe629;</button>
+            <button type="button" class="pe__done" id="salesDone" aria-label="Сохранить точки продаж">&#xe75e;</button>
+            <button type="button" class="pe__close" id="salesClose" aria-label="Отменить настройку точек продаж">&#xe66c;</button>
+          </div>
+        </header>
+        <div class="pe__body"><div class="pe__card sales-popup__card"><div class="sales-rows" id="salesPopupRows"></div></div></div>
+      </section>
+      <!-- Настройки каталога (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2547:84587): .pe из ui-kit, открывается шестерёнкой тулбара каталога по левому верхнему углу виджета.
+           Внутри пока только ховер: выбор не меняется. Плитки вариантов рисует src/js/app.js (catSetTiles) -->
+      <section class="pe catset" id="catSet" aria-label="Настройки каталога" hidden>
+        <header class="pe__head">
+          <span class="pe__name pe__name--static">Меню ресторана</span>
+          <div class="pe__cmds">
+            <button type="button" class="pe__reset" aria-label="Сбросить настройки">&#xe629;</button>
+            <button type="button" class="pe__done" aria-label="Сохранить">&#xe75e;</button>
+            <button type="button" class="pe__close" aria-label="Закрыть">&#xe66c;</button>
+          </div>
+        </header>
+        <div class="pe__body">
+          <div class="pe__card catset__main">
+            <div class="catset__lookup">
+              <button type="button" class="catset__value" data-catalog-price="restaurant">Меню A la carte</button>
+              <button type="button" class="catset__clear" aria-label="Очистить">&#xe66c;</button>
+              <span class="pe__spacer"></span>
+              <button type="button" class="btnset__list" aria-label="Выбрать из списка"><img src="assets/img/lookup-list.svg" width="12" height="9" alt=""></button>
+            </div>
+            <div class="pe__rows">
+              <div data-open-mode></div>
+            </div>
+          </div>
+          <div class="pe__card"><div class="pe__title">Размер</div><div class="catset__tiles" data-cat-tiles="size"></div></div>
+          <div class="pe__card"><div class="pe__title">Оглавление</div><div class="catset__tiles" data-cat-tiles="toc"></div></div>
+          <div class="pe__card"><div class="pe__title">Схема навигации</div><div class="catset__tiles" data-cat-tiles="nav"></div></div>
+        </div>
+      </section>
+      <!-- Подтверждение (Figma nuC4KFMiS36uDWDUp9wKGl 4064:21938, из interface-prototype): текст и кнопки ставит confirmAsk -->
+      <div class="confirm-layer" id="confirm" hidden>
+        <div class="confirm" role="dialog" aria-modal="true" aria-labelledby="confirmMsg" aria-describedby="confirmDetails">
+          <div class="confirm__head"><span class="confirm__marker"></span></div>
+          <div class="confirm__content">
+            <p class="confirm__message" id="confirmMsg"></p>
+            <p class="confirm__details" id="confirmDetails"></p>
+          </div>
+          <div class="confirm__footer" id="confirmFooter"></div>
+        </div>
+      </div>
+      <!-- Панель настроек обратной связи (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2648:45307): выезжает справа поверх сцены, форма — общий шаблон, палитры — PropertyEditor. Правый столбец — картинка из макета -->
+      <div class="fbp-scrim" id="fbScrim" hidden>
+        <section class="fbp" id="fbPanel" aria-label="Настройки обратной связи">
+          <header class="fbp__head">
+            <div class="input fbp__title"><div class="input__body"><div class="input__field"><input class="input__control" id="fbTitle" type="text" aria-label="Название виджета"></div></div></div>
+            <button type="button" class="pe__done fbp__done" aria-label="Сохранить и выйти">&#xe75e;</button>
+            <div class="fbp__tabs"><span class="fbp__tab is-on">Оформление</span><span class="fbp__tab">Интеграция</span><span class="fbp__tab">Настройки</span></div>
+          </header>
+          <div class="fbp__body">
+            <div class="fbp__top">
+              <div class="fbp__card"><div class="site-feedback" id="fbForm" data-site-feedback></div></div>
+              <div class="fbp__side">
+                <div class="fbp__line"><b class="fbp__label">Стиль</b><button type="button" class="btn btn--link btn--style-link"><span class="btn__caption">Основной стиль</span></button></div>
+                <div class="fbp__colors">
+                  <div class="fbp__color" data-pe-row="accent"><button type="button" class="pe__swatch" data-pe-color="#f6733c" data-pe-title="Акценты" aria-label="Цвет акцентов"></button>Акценты</div>
+                  <div class="fbp__color" data-pe-row="bg"><button type="button" class="pe__swatch" data-pe-color="#f3f3f3" data-pe-title="Фон" aria-label="Цвет фона"></button>Фон</div>
+                  <div class="fbp__color" data-pe-row="head"><button type="button" class="pe__swatch" data-pe-color="#000000" data-pe-title="Заголовки" aria-label="Цвет заголовков"></button>Заголовки</div>
+                  <div class="fbp__color" data-pe-row="text"><button type="button" class="pe__swatch" data-pe-color="#000000" data-pe-title="Текст" aria-label="Цвет текста"></button>Текст</div>
+                </div>
+                <div class="fbp__line"><b class="fbp__label">Поля</b><button type="button" class="btn btn--filled btn--style-pale btn--size-m btn--icon" aria-label="Добавить поле"><span class="btn__icon">&#xE95D;</span></button></div>
+                <div class="fbp__chips" id="fbChips">
+                  <button type="button" class="fbp__chip" data-fb-chip="name">Имя</button>
+                  <button type="button" class="fbp__chip" data-fb-chip="phone">Телефон</button>
+                  <button type="button" class="fbp__chip" data-fb-chip="email">E-mail</button>
+                  <button type="button" class="fbp__chip" data-fb-chip="company">Компания</button>
+                  <button type="button" class="fbp__chip" data-fb-chip="desc">Описание</button>
+                </div>
+              </div>
+            </div>
+            <div class="fbp__grid" data-fb-for="float">
+              <div class="fbp__show">
+                <span class="pe__label">Показывать</span>
+                <div class="tumbler" id="fbKind" role="radiogroup" aria-label="Показывать">
+                  <button type="button" class="tumbler__seg" role="radio" data-fb-kind="button">Кнопка вызова</button>
+                  <button type="button" class="tumbler__seg" role="radio" data-fb-kind="window">Окно</button>
+                </div>
+                <button type="button" class="btn btn--link btn--style-link btn--size-m"><span class="btn__caption">всегда</span></button>
+              </div>
+              <!-- Положение кнопки: точка в ячейке показывает, в каком углу экрана стоит кнопка. Это редактор кнопки, положение окна задаёт общий редактор на 9 ячеек -->
+              <div class="fbp__place">
+                <span class="pe__label">Расположение</span>
+                <div class="fbp__place-body">
+                  <div class="fbp__corners" role="radiogroup" aria-label="Расположение">
+                    <button type="button" class="fbp__corner" role="radio" data-fb-cell="8" aria-label="Справа снизу"></button>
+                    <button type="button" class="fbp__corner" role="radio" data-fb-cell="6" aria-label="Слева снизу"></button>
+                    <button type="button" class="fbp__corner" role="radio" data-fb-cell="2" aria-label="Справа сверху"></button>
+                    <button type="button" class="fbp__corner" role="radio" data-fb-cell="0" aria-label="Слева сверху"></button>
+                  </div>
+                  <button type="button" class="btn btn--link btn--style-link btn--size-m fbp__message" data-fb-kind-for="button"><span class="btn__caption">+ Добавьте привлекающее сообщение</span></button>
+                </div>
+              </div>
+              <div class="fbp__button-row" data-fb-kind-for="button">
+                <div class="fbp__button">
+                  <button type="button" class="btn btn--filled btn--style-primary btn--size-5xl btn--icon site-float__button" aria-label="Кнопка обратной связи"><span class="btn__icon">&#xEB45;</span></button>
+                </div>
+                <button type="button" class="fbp__arrow fbp__arrow--prev" aria-label="Предыдущая анимация"></button>
+                <button type="button" class="fbp__arrow fbp__arrow--next" aria-label="Следующая анимация"></button>
+                <button type="button" class="btn btn--link btn--style-link btn--size-m"><span class="btn__caption">Анимация</span></button>
+              </div>
+            </div>
+          </div>
+          <aside class="fbp__rail"><button type="button" class="pe__close fbp__close" aria-label="Закрыть"></button></aside>
+        </section>
+      </div>
+
+      <section class="sales-picker" id="salesPicker" role="dialog" aria-modal="true" aria-labelledby="salesPickerTitle" hidden>
+        <div class="sales-picker__main"><div class="sales-picker__head"><strong id="salesPickerTitle">Точки продаж</strong><span class="sales-spacer"></span><!-- Фильтр слева от галочки, через 12px (Figma 2596:108391) --><button class="sales-icon sales-filter" id="salesFilter" type="button" aria-label="Показать только отмеченные" aria-pressed="false"><span class="ico24">&#xE94C;</span></button><button class="sales-done" id="salesPickerDone" type="button" aria-label="Подтвердить выбор"><span class="ico">&#xE75E;</span></button></div><div class="sales-picker__search"><input class="sales-checkbox" id="salesSelectAll" type="checkbox" aria-label="Выбрать все точки продаж"><!-- Обычный поиск: поле 300 без плашки и фильтра --><div class="sales-search"><input id="salesSearch" type="search" placeholder="Найти" aria-label="Поиск точек продаж"></div><button id="salesCount" type="button" aria-label="Показать только отмеченные точки" aria-pressed="false"></button></div><div class="sales-picker__list" id="salesPickerList"></div></div>
+        <div class="sales-picker__rail"><button class="sales-icon" id="salesPickerClose" type="button" aria-label="Отменить выбор"><img src="assets/img/sales-close.svg" width="28" height="28" alt=""></button><span class="sales-icon sales-list-settings" title="Настройки списка"><span class="ico24">&#xEB66;</span></span><span class="sales-icon" id="salesPickerPlus" title="Добавить прайс" hidden><span class="ico24" style="color:#333">&#xEADD;</span></span><span class="sales-spacer"></span><span class="rp-help" aria-label="Помощь"><img src="assets/img/help.svg" width="12" height="16" alt=""></span></div>
+      </section>
+
+      <!-- Окно внешних виджетов (Figma G3QPR5r3X5ox6DmPwj6rJ7 27261:169142): открывается по центру по клику на внешний виджет в магазине, галочки нет: выбор — клик по плашке -->
+      <section class="ext-win ext-win--pick" id="extPicker" role="dialog" aria-labelledby="extPickerTitle" hidden>
+        <div class="ext-win__head">
+          <strong class="ext-win__title" id="extPickerTitle"></strong>
+          <button class="btn btn--same btn--style-unaccented btn--size-m ext-win__default" type="button">По умолчанию</button>
+          <button class="ext-win__close" type="button" id="extPickerClose" aria-label="Закрыть"><img src="assets/img/close-tool.svg" width="28" height="28" alt=""></button>
+        </div>
+        <div class="ext-win__list" id="extPickerList"></div>
+      </section>
+
+      <!-- Настройка вставки (Figma G3QPR5r3X5ox6DmPwj6rJ7 27261:169213): открывается вместо окна выбора, клик по превью возвращает к нему -->
+      <section class="ext-win ext-win--place" id="extPlace" role="dialog" aria-labelledby="extPlaceTitle" hidden>
+        <div class="ext-win__head">
+          <strong class="ext-win__title" id="extPlaceTitle"></strong>
+          <button class="btn btn--filled btn--style-success btn--icon ch-done ext-win__done" type="button" id="extPlaceDone" aria-label="Вставить"><span class="btn__icon">&#xE75E;</span><span class="pin" aria-hidden="true"><img src="assets/img/pin-cursor.svg" width="15" height="15" alt=""></span></button>
+          <button class="ext-win__close" type="button" id="extPlaceClose" aria-label="Закрыть"><img src="assets/img/close-tool.svg" width="28" height="28" alt=""></button>
+        </div>
+        <div class="ext-win__body">
+          <div class="pe__rows ext-win__rows"><div data-open-mode></div></div>
+          <div class="ext-card" id="extPlaceCard"></div>
+        </div>
+      </section>
+
+      <!-- Тулбар правого сайдбара -->
+      <aside class="right-panel">
+        <div class="right-panel__cmds">
+          <button class="rp-btn rp-btn--accent" type="button" aria-label="Магазин" data-rp="shop"><span class="ico24">&#xEADD;</span></button>
+          <button class="rp-btn" type="button" aria-label="Данные" data-rp="data"><span class="ico24">&#xEBBC;</span></button>
+          <div class="rp-btn rp-btn--static" aria-label="Структура"><span class="ico24">&#xEBF9;</span></div>
+          <div class="rp-btn rp-btn--static" aria-label="Стиль"><span class="ico24">&#xEBBB;</span></div>
+          <div class="rp-btn rp-btn--static" aria-label="Шрифт"><span class="ico24">&#xEAC9;</span></div>
+          <button class="rp-btn" type="button" aria-label="Настройки" data-rp="settings"><span class="ico24">&#xEAA9;</span></button>
+        </div>
+        <div class="right-panel__spacer"></div>
+        <button class="rp-help" type="button" aria-label="Помощь"><img src="assets/img/help.svg" width="12" height="16" alt=""></button>
+      </aside>
+
+      <!-- Окно новой страницы: .pe из ui-kit («Окно редактора свойств», Figma rHabzni5OI5D4fxBLQdj2m 4625:846), содержимое — Figma G3QPR5r3X5ox6DmPwj6rJ7 30037:38001. Без .pe__mark: треугольника «имя изменено» нет -->
+      <section class="pe ls-new" id="lsNew" aria-label="Новая страница" hidden>
+        <header class="pe__head">
+          <label class="pe__name"><input class="pe__name-input" id="lsNewName" data-pe-default="Новая страница" aria-label="Название страницы"></label>
+          <div class="pe__cmds">
+            <button type="button" class="pe__reset" aria-label="Сбросить настройки" disabled>&#xe629;</button>
+            <button type="button" class="pe__done" aria-label="Сохранить">&#xe75e;</button>
+            <button type="button" class="pe__close" aria-label="Закрыть">&#xe66c;</button>
+          </div>
+        </header>
+      </section>
+
+      <!-- Настройки окна: .pe из ui-kit, свойства — Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2489:24408. Редакторы, крестики и чипсы — PropertyEditor -->
+      <section class="pe ws" id="ws" aria-label="Настройки окна" hidden>
+        <header class="pe__head">
+          <span class="pe__name pe__name--static">Окно</span>
+          <div class="pe__cmds">
+            <button type="button" class="pe__reset" aria-label="Сбросить настройки">&#xe629;</button>
+            <button type="button" class="pe__done" aria-label="Сохранить">&#xe75e;</button>
+            <button type="button" class="pe__close" aria-label="Закрыть">&#xe66c;</button>
+          </div>
+        </header>
+        <div class="pe__body">
+          <div class="pe__card">
+            <div class="pe__rows">
+              <div data-pos-editor></div>
+            </div>
+          </div>
+          <div class="pe__card ws__card">
+            <div class="pe__size">
+              <span class="pe__label">Ширина</span>
+              <label class="pe__dim" data-pe-dim="w"><input class="pe__dim-value" inputmode="numeric" maxlength="4" aria-label="Ширина"><button type="button" class="pe__dim-unit"></button></label>
+              <span></span>
+              <span class="pe__label">Высота</span>
+              <label class="pe__dim" data-pe-dim="h"><input class="pe__dim-value" inputmode="numeric" maxlength="4" aria-label="Высота"><button type="button" class="pe__dim-unit"></button></label>
+              <span></span>
+            </div>
+            <div>
+              <div class="pe__rows">
+                <div class="pe__row pe__row--style">
+                  <span class="pe__label pe__label--style">Отступы</span>
+                  <div class="pe__row-body">
+                    <label class="pe__num" data-ws-axis><svg class="ws__ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M.5 1v10M11.5 1v10"/><rect x="3.5" y="3.5" width="5" height="5" rx="1.5"/></svg><input class="pe__num-value" data-ws-pad="h" inputmode="numeric" maxlength="3" aria-label="Отступы по горизонтали"></label>
+                    <label class="pe__num" data-ws-axis><svg class="ws__ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 .5h10M1 11.5h10"/><rect x="3.5" y="3.5" width="5" height="5" rx="1.5"/></svg><input class="pe__num-value" data-ws-pad="v" inputmode="numeric" maxlength="3" aria-label="Отступы по вертикали"></label>
+                    <span class="pe__box pe__box--sides" data-ws-sides>
+                      <input class="pe__box-input pe__box-input--top" data-ws-pad="top" inputmode="numeric" maxlength="3" aria-label="Отступ сверху"><i class="pe__box-mark pe__box-mark--top"></i>
+                      <input class="pe__box-input pe__box-input--right" data-ws-pad="right" inputmode="numeric" maxlength="3" aria-label="Отступ справа"><i class="pe__box-mark pe__box-mark--right"></i>
+                      <input class="pe__box-input pe__box-input--bottom" data-ws-pad="bottom" inputmode="numeric" maxlength="3" aria-label="Отступ снизу"><i class="pe__box-mark pe__box-mark--bottom"></i>
+                      <input class="pe__box-input pe__box-input--left" data-ws-pad="left" inputmode="numeric" maxlength="3" aria-label="Отступ слева"><i class="pe__box-mark pe__box-mark--left"></i>
+                    </span>
+                    <span class="pe__spacer"></span>
+                    <button type="button" class="pe__switch" data-ws-pad-split aria-label="Отступы по сторонам">&#xebce;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pe__card">
+            <div class="pe__title">Оформление</div>
+            <div class="pe__rows">
+              <div class="pe__row pe__row--style" data-pe-row="dim">
+                <span class="pe__label pe__label--style">Затемнение сайта</span>
+                <div class="pe__row-body"><button type="button" class="pe__bubble" data-pe-color="#000000" data-pe-title="Затемнение" style="--pe-alpha: 14%"><span class="pe__swatch pe__swatch--alpha"></span><span class="pe__bubble-text"></span></button><button type="button" class="pe__x" data-pe-clear aria-label="Затемнение: убрать">&#xe66c;</button></div>
+              </div>
+              <div class="pe__row pe__row--style" data-pe-row="radius">
+                <span class="pe__label pe__label--style">Скругления</span>
+                <div class="pe__row-body"><label class="pe__num"><span class="pe__corners" aria-hidden="true"></span><input class="pe__num-value" inputmode="numeric" maxlength="3" aria-label="Скругления"></label><span class="pe__spacer"></span><button type="button" class="pe__switch" data-pe-split="corners" data-pe-max="100" aria-label="Углы по отдельности">&#xe95f;</button><button type="button" class="pe__x" data-pe-clear aria-label="Скругления: убрать">&#xe66c;</button></div>
+              </div>
+              <div class="pe__row pe__row--style" data-pe-row="background" data-pe-also="shadow">
+                <span class="pe__label pe__label--style">Фон</span>
+                <div class="pe__row-body"><button type="button" class="pe__bubble" data-pe-color="#ffffff" data-pe-title="Фон"><span class="pe__swatch"></span><span class="pe__bubble-text"></span></button><button type="button" class="pe__x" data-pe-clear aria-label="Фон: убрать">&#xe66c;</button></div>
+              </div>
+              <div class="pe__row pe__row--style" data-pe-row="shadow">
+                <span class="pe__label pe__label--style">Тень</span>
+                <div class="pe__row-body"><button type="button" class="pe__bubble" data-pe-shadow="#a39c97"><span class="pe__swatch pe__swatch--alpha"></span><span class="pe__bubble-text"></span></button><button type="button" class="pe__x" data-pe-clear aria-label="Тень: убрать">&#xe66c;</button></div>
+              </div>
+              <div class="pe__row pe__row--style" data-pe-row="border" hidden>
+                <span class="pe__label pe__label--style">Границы</span>
+                <div class="pe__row-body"><button type="button" class="pe__swatch" data-pe-color="#000000" data-pe-title="Границы" aria-label="Цвет границы"></button><button type="button" class="pe__line" aria-label="Тип линии" aria-haspopup="menu"></button><label class="pe__num pe__num--edge"><input class="pe__num-value" inputmode="numeric" maxlength="2" aria-label="Толщина"></label><span class="pe__spacer"></span><button type="button" class="pe__switch" data-pe-split="sides" data-pe-max="20" aria-label="Стороны по отдельности">&#xebce;</button><button type="button" class="pe__x" data-pe-clear aria-label="Границы: убрать">&#xe66c;</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="pe__chips">
+            <button type="button" class="chips chips--optional" data-pe-chip="dim"><span class="chips__caption">Затемнение сайта</span></button>
+            <button type="button" class="chips chips--optional" data-pe-chip="radius"><span class="chips__caption">Скругления</span></button>
+            <button type="button" class="chips chips--optional" data-pe-chip="background"><span class="chips__caption">Фон</span></button>
+            <button type="button" class="chips chips--optional" data-pe-chip="shadow"><span class="chips__caption">Тень</span></button>
+            <button type="button" class="chips chips--optional" data-pe-chip="border"><span class="chips__caption">Границы</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Редактор положения — один на все окна: настройки окна и настройки кнопки. Правится только здесь, в posEditor* и стилях .pos* -->
+      <template id="posEditor">
+              <!-- Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2489:25551. Переключатель «От элемента / На экране» пока убран, режим всегда «На экране» -->
+              <div class="pe__row pe__row--style" data-pos-row data-pos-for="element">
+                <span class="pe__label pe__label--style">Положение</span>
+                <div class="pe__row-body">
+                  <div class="pos-anchor">
+                    <div class="pos-anchor__cell is-selected"><i class="pos-anchor__box"></i><img src="assets/img/pos/anchor-on.svg" width="12" height="12" alt=""></div>
+                    <div class="pos-anchor__cell"><i class="pos-anchor__box"></i><img src="assets/img/pos/anchor.svg" width="12" height="12" alt=""></div>
+                    <div class="pos-anchor__cell"><i class="pos-anchor__box"></i><img src="assets/img/pos/anchor.svg" width="12" height="12" alt=""></div>
+                    <div class="pos-anchor__cell"><i class="pos-anchor__box"></i><img src="assets/img/pos/anchor.svg" width="12" height="12" alt=""></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pe__row pe__row--style" data-pos-row data-pos-for="screen">
+                <span class="pe__label pe__label--style">Положение</span>
+                <div class="pe__row-body">
+                  <div class="pos__grid"></div>
+                </div>
+              </div>
+      </template>
+
+      <!-- Настройки кнопки (Figma WHZ4ZSm4wRMrxQPWqEk5Wk 2863:49501): окно — .pe, поля и кнопки — .input и .btn из ui-kit. Меняется только текст, остальное пока с ховером -->
+      <section class="pe btnset" id="btnSet" aria-label="Настройки кнопки" hidden>
+        <header class="pe__head">
+          <span class="pe__name pe__name--static">Кнопка</span>
+          <div class="pe__cmds">
+            <button type="button" class="pe__reset" aria-label="Сбросить настройки">&#xe629;</button>
+            <button type="button" class="pe__done" aria-label="Сохранить и выйти">&#xe75e;</button>
+            <button type="button" class="pe__close" aria-label="Закрыть">&#xe66c;</button>
+          </div>
+        </header>
+        <div class="pe__body">
+          <div class="pe__card btnset__text">
+            <button type="button" class="btnset__icon" aria-label="Выбрать иконку"><img id="btnSetIconPick" src="assets/img/btn-icon-pick.svg" width="18" height="18" alt=""><span class="btnset__glyph" id="btnSetGlyph" hidden>&#xEB45;</span></button>
+            <label class="input input--size-m"><span class="input__body"><span class="input__field"><input class="input__control" id="btnSetText" placeholder="Текст на кнопке" aria-label="Текст кнопки"></span></span></label>
+          </div>
+          <div class="pe__card">
+            <div class="pe__rows">
+              <div class="pe__row">
+                <span class="pe__label">По клику</span>
+                <div class="pe__row-body btnset__lookup" id="btnSetEmpty">
+                  <span class="btnset__hint">Адрес или</span>
+                  <button type="button" class="btn btn--link btn--underline btn--style-label btn--size-m btnset__action"><span class="btn__caption">действие</span><span class="pin" aria-hidden="true"><img src="assets/img/pin-cursor.svg" width="15" height="15" alt=""></span></button>
+                  <span class="pe__spacer"></span>
+                  <button type="button" class="btnset__list" aria-label="Выбрать из списка"><img src="assets/img/lookup-list.svg" width="12" height="9" alt=""></button>
+                </div>
+                <div class="pe__row-body btnset__lookup" id="btnSetPicked" hidden>
+                  <span>Открыть</span><i class="btnset__sep"></i><span class="btnset__page" id="btnSetPage"></span>
+                  <button type="button" class="btnset__clear" aria-label="Очистить">&#xe66c;</button>
+                  <span class="pe__spacer"></span>
+                  <button type="button" class="btnset__list btnset__list--font" aria-label="Выбрать из списка">&#xea90;</button>
+                </div>
+              </div>
+              <div data-open-mode></div>
+              <div data-pos-editor></div>
+            </div>
+          </div>
+          <div class="pe__card">
+            <div class="pe__rows">
+              <div class="pe__row">
+                <span class="pe__label">Стиль</span>
+                <div class="pe__row-body"><button type="button" class="btn btn--filled btn--style-primary btn--size-m"><span class="btn__caption">Круглая</span></button><span class="pe__spacer"></span><button type="button" class="pe__arrow" aria-label="Все стили"></button></div>
+              </div>
+              <div class="pe__row">
+                <span class="pe__label">Цвет</span>
+                <div class="pe__row-body"><button type="button" class="pe__swatch btnset__color" aria-label="Цвет"></button></div>
+              </div>
+              <div class="pe__row">
+                <span class="pe__label">Шрифт</span>
+                <div class="pe__row-body"><button type="button" class="btn btn--link btn--style-link btn--size-m"><span class="btn__caption">Основной текст</span></button></div>
+              </div>
+              <div class="pe__row">
+                <span class="pe__label">Размер</span>
+                <div class="pe__row-body btnset__size">
+                  <button type="button" class="btn btn--filled btn--style-pale btn--size-m btn--icon" aria-label="Меньше"><span class="btn__icon"><img src="assets/img/size-minus.svg" width="12" height="12" alt=""></span></button>
+                  <button type="button" class="btn btn--filled btn--style-pale btn--size-m btn--icon" aria-label="Больше"><span class="btn__icon"><img src="assets/img/size-plus.svg" width="12" height="12" alt=""></span></button>
+                  <span class="pe__spacer"></span>
+                  <button type="button" class="pe__arrow" aria-label="Все размеры"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pe__chips">
+            <button type="button" class="chips chips--optional"><span class="chips__caption">Подсказка</span></button>
+            <button type="button" class="chips chips--optional"><span class="chips__caption">Горячая клавиша</span></button>
+          </div>
+        </div>
+        <div class="mw-menu btnset-menu" id="btnSetMenu" role="menu" aria-label="Действие по клику" hidden>
+          <div class="mw-menu__list">
+            <button class="mw-menu__item btnset-menu__item" type="button" role="menuitem" id="btnSetOpenPage"><span class="btnset-menu__ico" aria-hidden="true">&#xea49;</span><span class="mw-menu__text">Открыть страницу сайта</span><span class="btnset-menu__arrow" aria-hidden="true">&#xe9ab;</span><span class="pin" aria-hidden="true"><img src="assets/img/pin-cursor.svg" width="15" height="15" alt=""></span></button>
+            <button class="mw-menu__item btnset-menu__item" type="button" role="menuitem"><span class="btnset-menu__ico" aria-hidden="true">&#xeb75;</span><span class="mw-menu__text">Пролистать к блоку</span><span class="btnset-menu__arrow" aria-hidden="true">&#xe9ab;</span></button>
+            <button class="btn btn--link btn--style-link btnset-menu__all" type="button"><span class="btn__caption">Все действия</span></button>
+          </div>
+          <button class="mw-menu__close" type="button" id="btnSetMenuClose" aria-label="Закрыть"><img src="assets/img/close-menu.svg" width="12" height="12" alt=""></button>
+          <div class="mw-menu btnset-menu__sub" id="btnSetSub" role="menu" aria-label="Страницы сайта" hidden><div class="mw-menu__list" id="btnSetSubList"></div></div>
+        </div>
+      </section>
+
+      <!-- Настройки секции: .pe из ui-kit, свойства — Figma rZBslLyyMuhvoFziHj5SZi 17197:204679. Название правит PropertyEditor -->
+      <section class="pe sec" id="sec" aria-label="Настройки секции" hidden>
+        <header class="pe__head">
+          <label class="pe__name"><input class="pe__name-input" id="secName" value="Секция" data-pe-default="Секция" aria-label="Название секции"></label>
+          <div class="pe__cmds">
+            <button type="button" class="pe__reset" aria-label="Сбросить настройки">&#xe629;</button>
+            <button type="button" class="pe__done" aria-label="Сохранить">&#xe75e;</button>
+            <button type="button" class="pe__close" aria-label="Закрыть">&#xe66c;</button>
+          </div>
+        </header>
+        <div class="pe__body">
+          <div class="pe__card">
+            <div class="pe__title">Контент секций</div>
+            <div class="pe__rows">
+              <div class="pe__row">
+                <span class="pe__label">Ширина</span>
+                <div class="pe__row-body">
+                  <button type="button" class="sec__select" id="secWidth" aria-haspopup="menu" aria-expanded="false"><span id="secWidthName"></span><span class="sec__arrow" aria-hidden="true">&#xe9aa;</span></button>
+                  <label class="pe__num sec__px"><input class="pe__num-value" id="secPx" inputmode="numeric" maxlength="4" aria-label="Ширина контента"><span class="pe__label">px</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="sec__hint">Контент растянется до заданной ширины</div>
+            <div class="pe__menu pe__menu--size sec__menu" id="secWidthMenu" role="menu" aria-label="Ширина контента" hidden><div class="pe__menu-list"></div></div>
+          </div>
+          <div class="pe__card">
+            <div class="pe__title">Отступы</div>
+            <div class="pe__rows">
+              <div class="pe__row pe__row--style">
+                <span class="pe__label pe__label--style">Внутренние</span>
+                <div class="pe__row-body">
+                  <label class="pe__num" data-sec-axis><svg class="ws__ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M.5 1v10M11.5 1v10"/><rect x="3.5" y="3.5" width="5" height="5" rx="1.5"/></svg><input class="pe__num-value" data-sec-pad="h" inputmode="numeric" maxlength="3" aria-label="Отступы по горизонтали"></label>
+                  <label class="pe__num" data-sec-axis><svg class="ws__ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 .5h10M1 11.5h10"/><rect x="3.5" y="3.5" width="5" height="5" rx="1.5"/></svg><input class="pe__num-value" data-sec-pad="v" inputmode="numeric" maxlength="3" aria-label="Отступы по вертикали"></label>
+                  <span class="pe__box pe__box--sides" data-sec-sides>
+                    <input class="pe__box-input pe__box-input--top" data-sec-pad="top" inputmode="numeric" maxlength="3" aria-label="Отступ сверху"><i class="pe__box-mark pe__box-mark--top"></i>
+                    <input class="pe__box-input pe__box-input--right" data-sec-pad="right" inputmode="numeric" maxlength="3" aria-label="Отступ справа"><i class="pe__box-mark pe__box-mark--right"></i>
+                    <input class="pe__box-input pe__box-input--bottom" data-sec-pad="bottom" inputmode="numeric" maxlength="3" aria-label="Отступ снизу"><i class="pe__box-mark pe__box-mark--bottom"></i>
+                    <input class="pe__box-input pe__box-input--left" data-sec-pad="left" inputmode="numeric" maxlength="3" aria-label="Отступ слева"><i class="pe__box-mark pe__box-mark--left"></i>
+                  </span>
+                  <span class="pe__spacer"></span>
+                  <button type="button" class="pe__switch" data-sec-pad-split aria-label="Отступы по сторонам">&#xebce;</button>
+                </div>
+              </div>
+              <div class="pe__row pe__row--style">
+                <span class="pe__label pe__label--style">Между</span>
+                <div class="pe__row-body"><label class="pe__num"><img src="assets/img/pad-between.svg" width="12" height="12" alt=""><input class="pe__num-value" id="secGap" inputmode="numeric" maxlength="3" aria-label="Отступ между виджетами"></label></div>
+              </div>
+            </div>
+          </div>
+          <div class="pe__card">
+            <div class="pe__rows">
+              <div class="pe__row pe__row--style" data-pe-row="background" hidden>
+                <span class="pe__label pe__label--style">Фон</span>
+                <div class="pe__row-body"><button type="button" class="pe__bubble sec__fill" id="secFill" aria-label="Фон"><span class="pe__swatch"></span><span class="pe__bubble-text"></span></button><button type="button" class="pe__x" data-pe-clear aria-label="Фон: убрать">&#xe66c;</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="pe__chips">
+            <button type="button" class="chips chips--optional" data-pe-chip="background"><span class="chips__caption">Фон</span></button>
+            <button type="button" class="chips chips--optional"><span class="chips__caption">Действие</span></button>
+            <button type="button" class="chips chips--optional"><span class="chips__caption">Закрепить снизу</span></button>
+          </div>
+        </div>
+      </section>
+      <!-- Окно «Фон» (Figma 16385:63244, верхняя строка 16385:63266): перенесено из interface-prototype, общее для «Фона» окна и «Затемнения сайта»;
+           клик по картинке открывает «Картинку» (настройки картинки) в том же окне -->
+      <div class="color-win bg-win" id="bgWin" hidden role="dialog" aria-labelledby="bgTitle">
+        <div class="cw-head">
+          <button class="bg-back" type="button" id="bgBack" aria-label="Назад"><img src="assets/img/back-arrow.svg" width="7.5" height="13" alt=""></button>
+          <span class="cw-title" id="bgTitle">Фон</span>
+          <div class="cw-cmds">
+            <span class="cw-btn" title="Загрузить"><span class="ico bg-clip">&#xE671;</span></span>
+            <span class="cw-btn" title="Пипетка"><img src="assets/img/eyedropper.svg" width="16" height="16" alt=""></span>
+          </div>
+          <button class="cw-done" type="button" id="bgDone" aria-label="Готово"><span class="ico">&#xE75E;</span></button>
+          <button class="cw-close" type="button" id="bgClose" aria-label="Закрыть"><img src="assets/img/close-color.svg" width="24" height="24" alt=""></button>
+        </div>
+        <div class="cw-body bg-main">
+          <div class="cw-card cw-value">
+            <span class="cw-pill" id="bgPill"></span>
+            <span class="cw-fields bg-fields--color">
+              <span class="cw-mode">HEX<span class="ico">&#xE9AA;</span></span>
+              <span class="cw-hex">#<input id="bgHex" type="text" spellcheck="false" autocomplete="off" maxlength="6" placeholder="FFFFFF" aria-label="HEX"></span>
+              <span class="cw-alpha"><input id="bgAlpha" type="text" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="Прозрачность"><span>%</span></span>
+            </span>
+            <span class="cw-fields bg-fields--grad"><span class="bg-grad"><span class="bg-grad__hash">#</span><span id="bgGradFrom"></span><span class="bg-grad__arrow">&rarr;</span><span>F8F8F8</span></span><span class="bg-grad__alpha">100%</span></span>
+          </div>
+          <div class="cw-card">
+            <div class="cw-presets" id="bgPresets"></div>
+            <div class="cw-more bg-more"><span>Другой цвет</span><span>Градиент</span><span>Текстура</span></div>
+          </div>
+          <div class="cw-card bg-cat" id="bgCat"></div>
+        </div>
+        <div class="cw-body bg-pic">
+          <div class="cw-card bg-pic__card bg-pic__info">
+            <div class="bg-pic__pv" id="bgPicPv">
+              <span class="bg-tool"><span class="ico">&#xE660;</span></span><span class="bg-tool"><span class="ico">&#xE95F;</span></span>
+            </div>
+            <div class="bg-row"><span class="bg-row__label">Отображение</span><span class="bg-row__val"><span class="bg-link">Кадрировать</span><span class="bg-link-ico ico">&#xE660;</span></span></div>
+            <div class="bg-row"><span class="bg-row__label">Стиль</span><span class="bg-row__val"><span class="bg-link">Оригинал картинки</span></span></div>
+          </div>
+          <div class="cw-card bg-pic__card bg-fx" id="bgFx"></div>
+        </div>
+      </div>
+
+      <!-- Меню «⋮» страницы (Figma G3QPR5r3X5ox6DmPwj6rJ7 17009:434390): крестик в заголовке приходится на место «⋮» -->
+      <div class="mw-menu ls-menu" id="lsMenu" hidden>
+        <div class="mw-menu__list">
+          <div class="ls-menu__top"><div class="ls-menu__head">Действия</div><button class="ls-menu__close" type="button" id="lsMenuClose" aria-label="Закрыть"><img src="assets/img/close-link.svg" width="32" height="32" alt=""></button></div>
+          <button class="mw-menu__item ls-menu__item" type="button" data-act="home"><span class="ico24">&#xE64C;</span><span class="mw-menu__text">Сделать главной</span></button>
+          <button class="mw-menu__item ls-menu__item" type="button" data-act="settings"><span class="ico24">&#xE61B;</span><span class="mw-menu__text">Настроить</span></button>
+          <button class="mw-menu__item ls-menu__item" type="button" data-act="link"><span class="ico24">&#xE6A7;</span><span class="mw-menu__text">Скопировать ссылку</span></button>
+          <button class="mw-menu__item ls-menu__item" type="button" data-act="duplicate"><span class="ico24">&#xE669;</span><span class="mw-menu__text">Дублировать</span></button>
+          <button class="mw-menu__item ls-menu__item" type="button" data-act="hide"><span class="ico24">&#xE651;</span><span class="mw-menu__text">Скрыть</span></button>
+          <button class="mw-menu__item ls-menu__item" type="button" data-act="delete"><span class="ico24 ls-menu__danger">&#xEB72;</span><span class="mw-menu__text">Удалить</span></button>
+        </div>
+              </div>
+
+      <!-- Сценарий «Реестр сайтов»: отдельный прототип (mariesmi.github.io/sites/prototype.html) фреймом поверх конструктора; грузится при первом открытии -->
+      <iframe class="reg" id="reg" title="Реестр сайтов" data-src="registry/index.html?v=4" hidden></iframe>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/demo-frame/demo-frame.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.13.0/components/property-editor/property-editor.js"></script>
+  <script src="src/js/domain.js"></script>
+  <script src="src/js/qr.js"></script>
+  <script src="src/js/comp-catalog.js"></script>
+  <script src="src/js/page-editor.js"></script>
+  <script src="src/js/extra-components.js"></script>
+  <script src="src/js/page-groups.js"></script>
+  <script src="src/js/app.js"></script>
+</body>
+</html>

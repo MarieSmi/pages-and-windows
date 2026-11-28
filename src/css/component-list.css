@@ -1,0 +1,156 @@
+.site-tree, .lsb__list {
+  --page-list-icon-size: var(--icon-icon_size-icon-size_s);
+  --page-list-icon-gap: var(--offset-offset_2xs);
+  --site-tree-row-height: 31px;
+  --site-tree-label-inset: calc(var(--page-list-inset) + var(--page-list-icon-size) + var(--page-list-icon-gap));
+}
+
+.site-tree__heading { position: relative; }
+.site-tree--params {
+  --site-tree-params-icon-size: 20px;
+  --site-tree-label-inset: calc(var(--page-list-inset) + var(--site-tree-params-icon-size) + var(--page-list-icon-gap));
+}
+.site-tree--params .site-tree__expander {
+  width: var(--site-tree-params-icon-size);
+}
+.site-tree--params .site-tree__icon {
+  display: block;
+  width: var(--site-tree-params-icon-size);
+  height: var(--site-tree-params-icon-size);
+}
+.site-tree--params img.site-tree__expander {
+  pointer-events: none;
+}
+.site-tree :is(.site-tree__site, .site-tree__page) {
+  height: var(--site-tree-row-height);
+  min-height: var(--site-tree-row-height);
+}
+.site-tree :is(.site-tree__site, .component-group) {
+  padding-inline-start: var(--site-tree-label-inset);
+  font-size: var(--font-font-size-font-size_l);
+  font-weight: var(--font-font-weight-bold);
+  letter-spacing: -.0141em;
+}
+.site-tree__site > .ml__caption { padding-block: 0; }
+.site-tree .site-tree__expander {
+  position: absolute;
+  inset-inline-start: var(--page-list-inset);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  width: var(--page-list-icon-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.site-tree .site-tree__expander[hidden] { display: none; }
+.site-tree span.site-tree__expander { pointer-events: none; }
+.site-tree__pages {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-tree__pages[hidden] { display: none; }
+.site-tree__pages > .site-tree__page {
+  padding-inline-start: calc(var(--site-tree-label-inset) + 20px);
+}
+.site-tree__pages .page-group .site-tree__page {
+  padding-inline-start: calc(var(--site-tree-label-inset) + 40px);
+}
+.page-group {
+  flex: none;
+  list-style: none;
+}
+.page-group__toggle {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--page-list-icon-gap);
+  width: 100%;
+  height: var(--site-tree-row-height);
+  padding: 0 var(--offset-offset_s) 0 var(--page-group-inset, calc(var(--page-list-inset) + 20px));
+  border: 0;
+  border-radius: var(--border-radius-border-radius_2xs);
+  background: transparent;
+  color: var(--text-text-color);
+  font: var(--font-font-weight-regular) var(--font-font-size-font-size_l) var(--font-font-family-default), sans-serif;
+  letter-spacing: -.0141em;
+  text-align: start;
+  cursor: pointer;
+}
+.page-group__toggle > .ml__arrow:first-child {
+  width: var(--page-list-icon-size);
+  padding: 0;
+}
+.page-group__toggle > .ml__arrow:hover { color: var(--icon-label_icon-color); }
+.page-group:has(> [hidden] :is(.is-active, .master__item--selected)) > .page-group__toggle {
+  position: relative;
+  background: var(--components-list-master_item_selected_background-color_list);
+  font-weight: var(--font-font-weight-bold);
+}
+.page-group:has(> [hidden] :is(.is-active, .master__item--selected)) > .page-group__toggle::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 16px;
+  border-radius: var(--border-radius-border-radius_2xs);
+  background: var(--extra-marker_color);
+}
+
+.component-list {
+  padding-block-end: 8px;
+}
+
+.component-group {
+  position: relative;
+  border-radius: var(--border-radius-border-radius_xs);
+}
+
+.component-group:has(> .component-group__remove) {
+  padding-inline-end: 32px;
+}
+
+.component-group:is(:hover, :focus-within) {
+  background: var(--components-list-master_item_hover_background-color_list);
+}
+
+.component-group__remove {
+  position: absolute;
+  inset-inline-end: 8px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--icon-danger_icon-color);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.component-group__remove::before {
+  content: "\e65c" / "";
+  font: 16px/1 var(--icon-font-family-s_icon_font-family);
+}
+
+.component-group:hover > .component-group__remove,
+.component-group__remove:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.component-group__remove:hover {
+  color: #8f0e07;
+}
