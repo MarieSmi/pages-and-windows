@@ -26,6 +26,7 @@ const PageEditor = (() => {
                 <span class="pe__label">Доступ</span>
                 <button class="btn btn--link btn--style-link btn--size-m ls-new__access" type="button" id="lsAccess" aria-haspopup="menu" aria-controls="lsAccessMenu" aria-expanded="false">Без авторизации</button>
               </div>
+              <div data-open-mode></div>
             </div>
             <button class="ls-new__index" type="button" id="lsNewIndex" role="switch" aria-checked="false"><span>Запретить поисковую индексацию</span><span class="rp-switch"></span></button>
           </div>
@@ -153,7 +154,12 @@ const PageEditor = (() => {
       lsAccessMenu.hidden = true;
       lsAccess.setAttribute('aria-expanded', 'false');
     }
+    const openMode = openModeFill(lsNew, ['window', 'page', 'both'], {
+      onOpen: lsAccessClose,
+      onChange: (mode) => onChange('mode', mode),
+    });
     lsAccess.addEventListener('click', () => {
+      openMode.close();
       if (!lsAccessMenu.hidden) { lsAccessClose(); return; }
       const r = rect(lsAccess, lsNew);
       const box = rect(lsNew);
@@ -173,7 +179,7 @@ const PageEditor = (() => {
       lsNewIndex.setAttribute('aria-checked', on);
       onChange('noindex', on);
     });
-    return { lsAccess, lsAccessMenu, lsAccessSelect, lsAccessClose };
+    return { lsAccess, lsAccessMenu, lsAccessSelect, lsAccessClose, openMode };
   }
   const pageAddresses = new Map([
     ['Главная', 'home'], ['О нас', 'about'], ['Профиль', 'profile'], ['Меню', 'menu'],

@@ -2981,7 +2981,7 @@
   // «Сохранить» и Enter в названии добавляют страницу и открывают её, крестик и Esc закрывают без добавления. Клик мимо окно не закрывает.
   // Это же окно — настройки страницы: открывается из меню «⋮» с её значениями, «Сохранить» применяет их к ней.
   const lsNew = $('#lsNew');
-  const { lsAccess, lsAccessMenu, lsAccessSelect, lsAccessClose } = PageEditor.mount(lsNew);
+  const { lsAccess, lsAccessMenu, lsAccessSelect, lsAccessClose, openMode: lsNewMode } = PageEditor.mount(lsNew);
   peDraggable(lsNew);
   const lsNewName = $('#lsNewName');
   const lsNewAddr = $('#lsNewAddr');
@@ -3009,6 +3009,7 @@
     lsNewIndex.setAttribute('aria-checked', !!page?.noindex);
     lsAccessClose();
     lsAccessSelect(lsAccessMenu.querySelector(`[data-access="${page?.access ?? 'public'}"]`));
+    lsNewMode.set(page?.mode ?? 'page');
     lsNewSeoDescription.value = page?.seoDescription ?? '';
     lsDescriptionShow(page?.seoDescription != null);
     lsNewEditor.reset(); // пустое название, SEO убран; вызывает lsNewSync
@@ -3047,6 +3048,7 @@
   function lsNewClose() {
     if (lsNew.hidden) return;
     lsAccessClose();
+    lsNewMode.close();
     lsNew.hidden = true;
     lsCollapseIfLeft();
   }
@@ -3059,11 +3061,12 @@
       seo: lsNew.querySelector('[data-pe-row="seo"]').hidden ? null : lsNewSeoTitle.value,
       seoDescription: lsNew.querySelector('[data-pe-row="seo"]').hidden || lsSeoDescriptionField.hidden ? null : lsNewSeoDescription.value,
       access: lsAccessMenu.querySelector('.is-selected').dataset.access,
+      mode: lsNewMode.mode,
     };
     if (lsNewPage) {
       Object.assign(lsNewPage, fields);
     } else {
-      const page = { id: lsNextId++, off: false, blank: true, mode: 'page', ...fields };
+      const page = { id: lsNextId++, off: false, blank: true, ...fields };
       lsPages.push(page);
       lsActive = page.id;
     }
@@ -3107,7 +3110,8 @@
   lsNewSeoTitle.addEventListener('input', () => { lsNewSeoEdited = true; });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (!lsAccessMenu.hidden) { lsAccessClose(); lsAccess.focus(); }
+    if (lsNewMode.isOpen) { lsNewMode.close(); lsNewMode.button.focus(); }
+    else if (!lsAccessMenu.hidden) { lsAccessClose(); lsAccess.focus(); }
     else lsNewClose();
   });
 

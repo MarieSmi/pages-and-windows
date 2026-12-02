@@ -6923,7 +6923,10 @@ button.tpl-cat{ cursor: pointer; }
       $('#regSiteTitle > span').textContent = $('.master__name', row).textContent;
     }
     $('#regDetail').scrollTop = 0;
-    if (editor) editor.lsAccessClose();
+    if (editor) {
+      editor.lsAccessClose();
+      editor.openMode.close();
+    }
     if (!selectedProperties) return;
     var root = $('#regPage');
     if (root !== editorRoot){
@@ -6937,6 +6940,7 @@ button.tpl-cat{ cursor: pointer; }
     $('#lsNewAddr').placeholder = paramsEmbedded ? PageEditor.defaultAddress(selectedProperties.name) : selectedProperties.placeholder;
     $('#lsNewAddr').value = paramsEmbedded && selectedProperties.usesDefaultAddress ? '' : (values.addr ?? '');
     editor.lsAccessSelect($('[data-access="' + (values.access === 'authorized' ? 'authorized' : 'public') + '"]', root));
+    editor.openMode.set(values.mode ?? 'page');
     $('#lsNewIndex').setAttribute('aria-checked', !!values.noindex);
     $('#lsNewIndex .rp-switch').classList.toggle('is-on', !!values.noindex);
     $('#lsNewSeoTitle').value = values.seo ?? '';
@@ -7024,7 +7028,8 @@ button.tpl-cat{ cursor: pointer; }
       return;
     }
     if (e.key === 'Escape' && editor && editorRoot.contains(document.activeElement)){
-      if (!editor.lsAccessMenu.hidden) { editor.lsAccessClose(); editor.lsAccess.focus(); }
+      if (editor.openMode.isOpen) { editor.openMode.close(); editor.openMode.button.focus(); }
+      else if (!editor.lsAccessMenu.hidden) { editor.lsAccessClose(); editor.lsAccess.focus(); }
     }
     if (e.target.matches('[data-reg-nav]') && (e.key === 'Enter' || e.key === ' ')){
       e.preventDefault();
